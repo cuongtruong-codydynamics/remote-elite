@@ -58,7 +58,7 @@ const faqs: FaqItem[] = [
   {
     cat: 'Process',
     q: 'Do our on-site processes need to change?',
-    a: 'Remote Elite provides a structured set of SOPs for remote MRI and CT examinations. You can use them as a baseline or adapt them with our help to fit your needs.',
+    a: 'Remote Elite provides a structured set of SOPs for remote diagnostic imaging examinations. You can use them as a baseline or adapt them with our help to fit your needs.',
   },
   {
     cat: 'Process',

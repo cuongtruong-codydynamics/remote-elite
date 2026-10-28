@@ -3,14 +3,14 @@ import { motion } from 'framer-motion'
 
 const roles = [
   'Radiology director',
-  'MRI technologist / lead',
+  'Imaging technologist / lead',
   'IT / PACS administrator',
   'Hospital operations',
   'Other',
 ]
 
 const interests = [
-  'Remote scanning with our own staff',
+  'Remote acquisition with our own staff',
   'Marketplace / Elite Stars',
   'Remote support & training',
   'Multi-site network rollout',
@@ -58,15 +58,15 @@ export default function Demo() {
           transition={{ duration: 0.6 }}
         >
           <p className="section-label">Book a demo</p>
-          <h2 className="section-title">See remote MRI scanning in action</h2>
+          <h2 className="section-title">See remote diagnostic imaging in action</h2>
           <p className="section-lead">
-            Tell us about your sites and scanners — we’ll schedule a live walkthrough
+            Tell us about your sites and systems — we’ll schedule a live walkthrough
             of Remote Elite with your team.
           </p>
 
           <ul className="demo-points">
             <li>Live console control & multi-camera suite view</li>
-            <li>Vendor-neutral MRI / CT connectivity</li>
+            <li>Vendor-neutral imaging connectivity</li>
             <li>Security, workflow, and marketplace overview</li>
           </ul>
 
@@ -189,14 +189,14 @@ export default function Demo() {
                 </label>
 
                 <label className="demo-field demo-field-full">
-                  <span>Number of MRI / CT scanners (optional)</span>
+                  <span>Number of imaging systems (optional)</span>
                   <input
                     type="text"
                     name="scanners"
                     inputMode="numeric"
                     value={form.scanners}
                     onChange={(e) => update('scanners', e.target.value)}
-                    placeholder="e.g. 4 MRI, 2 CT"
+                    placeholder="e.g. 4 MRI, 2 CT, 1 US"
                   />
                 </label>
               </div>

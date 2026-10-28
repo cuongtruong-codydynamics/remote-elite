@@ -47,7 +47,7 @@ const items = [
   },
   {
     title: 'Multi-modality connectivity',
-    body: 'Connect MRI and CT systems today; additional modalities — including beyond radiology — will follow.',
+    body: 'Connect diagnostic imaging systems today — MRI, CT, and more modalities as your network grows.',
     icon: (
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <rect x="7" y="10" width="11" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.75" />
@@ -104,9 +104,9 @@ export default function Differentiators() {
           transition={{ duration: 0.6 }}
         >
           <p className="section-label">What sets us apart</p>
-          <h2 className="section-title">Engineered for the MRI suite</h2>
+          <h2 className="section-title">Engineered for diagnostic imaging</h2>
           <p className="section-lead">
-            Built around real scanning workflows — secure, vendor-neutral, ready in minutes.
+            Built around real acquisition workflows — secure, vendor-neutral, ready in minutes.
           </p>
         </motion.div>
 

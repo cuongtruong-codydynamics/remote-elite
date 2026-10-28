@@ -10,12 +10,12 @@ export default function Footer() {
                 <span className="logo-name">
                   Remote<span>Elite</span>
                 </span>
-                <span className="logo-tag">Expert MRI Scanning. Anywhere.</span>
+                <span className="logo-tag">Expert Diagnostic Imaging. Anywhere.</span>
               </span>
             </a>
             <p>
-              The remote control platform for medical imaging — MRI and CT scanning
-              from anywhere, with secure remote support for your team.
+              The remote control platform for diagnostic imaging — acquire and
+              support exams from anywhere, with secure remote expertise for your team.
             </p>
           </div>
 

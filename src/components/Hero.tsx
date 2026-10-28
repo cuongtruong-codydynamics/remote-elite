@@ -13,7 +13,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Remote control platform for medical imaging
+          Remote control platform for diagnostic imaging
         </motion.p>
 
         <motion.h1
@@ -32,7 +32,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.18 }}
         >
-          Expert MRI scanning. Anywhere.
+          Expert Diagnostic Imaging. Anywhere.
         </motion.p>
 
         <motion.p
@@ -41,8 +41,8 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.26 }}
         >
-          Drive MRI and CT systems in real time — secure, vendor-neutral, built
-          for healthcare networks.
+          Drive imaging systems in real time — secure, vendor-neutral, built for
+          healthcare networks.
         </motion.p>
 
         <motion.div

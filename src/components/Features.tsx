@@ -12,9 +12,9 @@ const columns = [
   {
     title: 'Acquisition',
     items: [
-      'Real-time MRI console control & screen share',
+      'Real-time console control & screen share',
       'Video, chat, and multi-camera suite view',
-      'Multi-session parallel scanning support',
+      'Multi-session parallel exam support',
     ],
   },
   {
@@ -39,9 +39,9 @@ export default function Features() {
           transition={{ duration: 0.6 }}
         >
           <p className="section-label">Platform</p>
-          <h2 className="section-title">Digitize the MRI acquisition workflow</h2>
+          <h2 className="section-title">Digitize the diagnostic imaging workflow</h2>
           <p className="section-lead">
-            From protocol planning to live scanning and session documentation.
+            From protocol planning to live acquisition and session documentation.
           </p>
         </motion.div>
 
@@ -54,11 +54,11 @@ export default function Features() {
         >
           <img
             src="/mri-console.jpg"
-            alt="MRI acquisition console showing a brain scan on the diagnostic workstation"
+            alt="Diagnostic imaging console showing a scan on the clinical workstation"
           />
           <div className="features-shot-caption">
             <strong>Remote console experience</strong>
-            <span>Collaborate on sequences as if you were in the control room.</span>
+            <span>Collaborate on protocols as if you were in the control room.</span>
           </div>
         </motion.div>
 

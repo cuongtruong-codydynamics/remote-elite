@@ -5,7 +5,7 @@ const items = [
     label: 'Securing patient care',
     title: 'Always ready',
     detail:
-      'Cover routine scans, off-peak hours, and specialty protocols — so patients are never waiting on staffing gaps.',
+      'Cover routine exams, off-peak hours, and specialty protocols — so patients are never waiting on staffing gaps.',
     icon: (
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" strokeWidth="1.75" />
@@ -18,7 +18,7 @@ const items = [
     label: 'Productivity',
     title: 'Optimize workflows. Scale expertise. Reduce costs.',
     detail:
-      'Run more exams with the same team — share specialists across sites and keep every magnet productive.',
+      'Run more exams with the same team — share specialists across sites and keep every system productive.',
     icon: (
       <svg viewBox="0 0 40 40" aria-hidden="true">
         <path
@@ -81,10 +81,10 @@ export default function Benefits() {
         >
           <p className="section-label">Why Remote Elite</p>
           <h2 className="section-title">
-            Keep every magnet productive — for every patient
+            Keep every system productive — for every patient
           </h2>
           <p className="section-lead">
-            Solve staffing and expertise gaps across your MRI and CT fleet.
+            Solve staffing and expertise gaps across your diagnostic imaging fleet.
           </p>
         </motion.div>
 

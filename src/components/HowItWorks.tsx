@@ -2,8 +2,8 @@ import { motion } from 'framer-motion'
 
 const steps = [
   {
-    title: 'Connect your MRI',
-    body: 'Create your profile, invite technologists, and plug in scanners — no VPN required.',
+    title: 'Connect your systems',
+    body: 'Create your profile, invite technologists, and plug in imaging systems — no VPN required.',
     glyph: (
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <ellipse cx="32" cy="30" rx="22" ry="20" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -26,8 +26,8 @@ const steps = [
     ),
   },
   {
-    title: 'Scan remotely',
-    body: 'Drive the console in real time — sequences, coils, and patient care from anywhere.',
+    title: 'Acquire remotely',
+    body: 'Drive the console in real time — protocols, patient care, and quality from anywhere.',
     glyph: (
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <rect x="8" y="14" width="48" height="32" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -51,9 +51,9 @@ export default function HowItWorks() {
           transition={{ duration: 0.6 }}
         >
           <p className="section-label">How it works</p>
-          <h2 className="section-title">From magnet to remote console in three steps</h2>
+          <h2 className="section-title">From suite to remote console in three steps</h2>
           <p className="section-lead">
-            A remote control platform for your own staff and external MRI professionals.
+            A remote control platform for your own staff and external imaging professionals.
           </p>
         </motion.div>
 

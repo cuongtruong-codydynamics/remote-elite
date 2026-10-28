@@ -13,18 +13,18 @@ export default function About() {
         >
           <p className="section-label">About Remote Elite</p>
           <h2 className="section-title">
-            Built for the MRI suite — this is only the beginning
+            Built for diagnostic imaging — this is only the beginning
           </h2>
           <div className="about-body">
             <p>
-              Remotely operate your <strong>MRI and CT</strong> fleet with a
-              platform designed around real scanning workflows.
+              Remotely operate your <strong>diagnostic imaging</strong> fleet
+              with a platform designed around real acquisition workflows.
             </p>
             <p>
               <strong>Remote Elite</strong> enables{' '}
-              <strong>Remote Scanning</strong> and{' '}
+              <strong>Remote Acquisition</strong> and{' '}
               <strong>Remote Support</strong> — so technologists can acquire
-              images, coach colleagues, and keep magnets productive from
+              images, coach colleagues, and keep systems productive from
               anywhere.
             </p>
             <p>
@@ -43,12 +43,12 @@ export default function About() {
           transition={{ duration: 0.7, delay: 0.08 }}
         >
           <img
-            src="/mri-suite.png"
-            alt="Modern MRI scanner in a clinical imaging suite with patient table ready"
+            src="/imaging-control-room.jpg"
+            alt="Diagnostic imaging control room with multi-modality workstations for remote acquisition"
           />
           <figcaption>
-            <span>1.5T MRI suite</span>
-            <span>Ready for remote scanning</span>
+            <span>Imaging control room</span>
+            <span>Ready for remote acquisition</span>
           </figcaption>
         </motion.figure>
       </div>
