@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — Remote Operations for Diagnostic Imaging</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Public+Sans:wght@500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0E2138 0%, #122A45 45%, #16324F 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-space {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 20px 40px -15px rgba(4, 11, 20, 0.35);
+    }
+
+    .glass-card:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-color: rgba(15, 181, 216, 0.35);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 24px 48px -12px rgba(15, 181, 216, 0.15);
+    }
+
+    .glass-featured {
+      background: linear-gradient(180deg, rgba(15, 181, 216, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(15, 181, 216, 0.42);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), 0 0 40px -8px rgba(15, 181, 216, 0.25);
+    }
+
+    .glass-featured:hover {
+      border-color: rgba(15, 181, 216, 0.65);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35), 0 0 50px -6px rgba(15, 181, 216, 0.35);
+    }
+
+    @keyframes driftSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(35px, -25px) scale(1.06); }
+      66% { transform: translate(-25px, 20px) scale(0.96); }
+    }
+
+    @keyframes driftReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-40px, -30px) scale(1.08); }
+    }
+
+    .blob-drift-1 {
+      animation: driftSlow 18s ease-in-out infinite;
+    }
+
+    .blob-drift-2 {
+      animation: driftReverse 22s ease-in-out infinite;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-primary/30 selection:text-white">
+<!-- Ambient Liquid Background Layer -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Large Cyan Organic Blob -->
+<div class="blob-drift-1 absolute -top-24 -left-24 w-[620px] h-[620px] rounded-full opacity-25 blur-[130px]" style="background: radial-gradient(circle, #0FB5D8 0%, rgba(15,181,216,0) 70%);"></div>
+<!-- Teal Liquid Stream -->
+<div class="blob-drift-2 absolute top-[28%] right-[-10%] w-[700px] h-[520px] rounded-full opacity-20 blur-[140px]" style="background: radial-gradient(ellipse, #14B8A6 0%, rgba(20,184,166,0) 72%);"></div>
+<!-- Subtle Violet Accent Blob -->
+<div class="blob-drift-1 absolute top-[55%] left-[12%] w-[540px] h-[540px] rounded-full opacity-15 blur-[150px]" style="background: radial-gradient(circle, #8B5CF6 0%, rgba(139,92,246,0) 70%);"></div>
+<!-- Lower Cyan Glow -->
+<div class="blob-drift-2 absolute bottom-[-10%] right-[15%] w-[640px] h-[480px] rounded-full opacity-20 blur-[135px]" style="background: radial-gradient(circle, #0FB5D8 0%, rgba(15,181,216,0) 70%);"></div>
+<!-- Meandering Luminous Current Lines -->
+<svg class="absolute inset-0 w-full h-full opacity-20" fill="none" preserveaspectratio="none" viewbox="0 0 1440 2200">
+<path d="M-80 280 C 320 180, 560 440, 960 320 C 1220 240, 1380 360, 1520 290" stroke="url(#streamGrad1)" stroke-width="1.5"></path>
+<path d="M-100 940 C 260 1080, 640 820, 1020 980 C 1280 1090, 1400 940, 1540 1000" stroke="url(#streamGrad2)" stroke-width="1.25"></path>
+<path d="M-60 1620 C 340 1500, 720 1760, 1120 1580 C 1340 1480, 1440 1600, 1540 1550" stroke="url(#streamGrad1)" stroke-width="1.5"></path>
+<defs>
+<lineargradient id="streamGrad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#0FB5D8" stop-opacity="0.7"></stop>
+<stop offset="70%" stop-color="#2DD4BF" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="streamGrad2" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+<stop offset="40%" stop-color="#0FB5D8" stop-opacity="0.6"></stop>
+<stop offset="80%" stop-color="#8B5CF6" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- TopNavBar (Shared Component) -->
+<header class="sticky top-4 mx-auto rounded-full bg-white/5 dark:bg-white/5 backdrop-blur-xl shadow-lg dark:shadow-lg z-50 max-w-7xl px-4 sm:px-6">
+<div class="flex items-center justify-between w-full max-w-7xl mx-auto px-6 py-3">
+<a class="font-display text-xl font-bold tracking-tight text-white dark:text-white" href="#">
+        Remote Elite
+      </a>
+<nav class="hidden md:flex items-center gap-7 font-headline text-sm font-medium tracking-wide">
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#about">About</a>
+<a class="text-white dark:text-white font-semibold hover:text-white dark:hover:text-white transition-colors duration-200" href="#membership">Platform</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#why-us">Planning</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#apart">Acquisition</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#documentation">Documentation</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary text-white text-sm font-semibold shadow-lg shadow-primary/25 hover:brightness-110 active:scale-95 transition-all duration-150" href="#demo">
+          Book a demo
+        </a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 pt-20 pb-28 space-y-32">
+<!-- 1. Section MEMBERSHIP -->
+<section class="scroll-mt-28" id="membership">
+<div class="max-w-3xl mb-14">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
+          Membership
+        </p>
+<h2 class="font-space text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
+          Participation options that fit your needs
+        </h2>
+<p class="text-base sm:text-lg text-slate-300/90 leading-relaxed">
+          Choose the application models that work best for your organization.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 01 -->
+<article class="glass-card rounded-2xl p-7 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3 py-1 rounded-full">
+                01
+              </span>
+<span class="material-symbols-outlined text-primary/80 text-xl">hub</span>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-2.5">
+              In-network
+            </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Decentralized remote access within your healthcare organization
+            </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Ad-hoc expert involvement</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Short-term coverage</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Cross-site collaboration</span>
+</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-white transition-colors duration-200 group" href="#demo">
+<span>Book a demo</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</article>
+<!-- Card 02 -->
+<article class="glass-card rounded-2xl p-7 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3 py-1 rounded-full">
+                02
+              </span>
+<span class="material-symbols-outlined text-primary/80 text-xl">home_work</span>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-2.5">
+              From home
+            </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Remote access from outside your organization
+            </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Hybrid work</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Night-shift coverage</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Return-to-work programs</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Retention</span>
+</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-white transition-colors duration-200 group" href="#demo">
+<span>Book a demo</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</article>
+<!-- Card 03 -->
+<article class="glass-card rounded-2xl p-7 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3 py-1 rounded-full">
+                03
+              </span>
+<span class="material-symbols-outlined text-primary/80 text-xl">monitoring</span>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-2.5">
+              Ops center
+            </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Centralized remote access from an on-site operations center
+            </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Parallel multi-exam coverage</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Image acquisition service center</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Centralized supervision</span>
+</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-white transition-colors duration-200 group" href="#demo">
+<span>Book a demo</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</article>
+<!-- Card 04 -->
+<article class="glass-card rounded-2xl p-7 flex flex-col justify-between transition-all duration-300">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3 py-1 rounded-full">
+                04
+              </span>
+<span class="material-symbols-outlined text-primary/80 text-xl">diversity_3</span>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-2.5">
+              Marketplace
+            </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed mb-6">
+              Book external MedTech professionals via the marketplace
+            </p>
+<ul class="space-y-3 mb-8">
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Covering absences</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Staffing shortages</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Specialty exams</span>
+</li>
+<li class="flex items-start gap-2.5 text-sm text-slate-200/90">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Knowledge transfer</span>
+</li>
+</ul>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-white transition-colors duration-200 group" href="#demo">
+<span>Book a demo</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</article>
+</div>
+</section>
+<!-- 2. Section WHY US -->
+<section class="scroll-mt-28" id="why-us">
+<div class="max-w-3xl mb-14">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
+          Why Remote Elite
+        </p>
+<h2 class="font-space text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
+          Keep every system productive — for every patient
+        </h2>
+<p class="text-base sm:text-lg text-slate-300/90 leading-relaxed">
+          Solve staffing and expertise gaps across your diagnostic imaging fleet.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Benefit 01 -->
+<article class="glass-card rounded-2xl p-8 transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start">
+<div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">health_and_safety</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary">01</span>
+<h3 class="font-space text-xl font-bold text-white">Securing patient care</h3>
+</div>
+<p class="text-sm font-medium text-primary mb-2">Always ready</p>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+              Cover routine exams, off-peak hours, and specialty protocols without delays.
+            </p>
+</div>
+</article>
+<!-- Benefit 02 -->
+<article class="glass-card rounded-2xl p-8 transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start">
+<div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">speed</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary">02</span>
+<h3 class="font-space text-xl font-bold text-white">Productivity</h3>
+</div>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+              Optimize workflows. Scale expertise. Reduce costs.
+            </p>
+</div>
+</article>
+<!-- Benefit 03 -->
+<article class="glass-card rounded-2xl p-8 transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start">
+<div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">school</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary">03</span>
+<h3 class="font-space text-xl font-bold text-white">Knowledge building &amp; transfer</h3>
+</div>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+              On-the-job training — from home or on site
+            </p>
+</div>
+</article>
+<!-- Benefit 04 -->
+<article class="glass-card rounded-2xl p-8 transition-all duration-300 flex flex-col sm:flex-row gap-6 items-start">
+<div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-2xl">workspace_premium</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="tabular-nums text-xs font-semibold tracking-widest text-primary">04</span>
+<h3 class="font-space text-xl font-bold text-white">Staff satisfaction &amp; retention</h3>
+</div>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+              Hybrid work environment
+            </p>
+</div>
+</article>
+</div>
+</section>
+<!-- 3. Section WHAT SETS US APART -->
+<section class="scroll-mt-28" id="apart">
+<div class="max-w-3xl mb-14">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">
+          What sets us apart
+        </p>
+<h2 class="font-space text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
+          Engineered for diagnostic imaging
+        </h2>
+<p class="text-base sm:text-lg text-slate-300/90 leading-relaxed">
+          Built around real acquisition workflows — secure, vendor-neutral, ready in minutes.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Tile 1 -->
+<article class="glass-card rounded-2xl p-7 transition-all duration-300">
+<div class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-primary text-xl">device_hub</span>
+</div>
+<h3 class="font-space text-lg font-bold text-white mb-2">
+            Multi-vendor connectivity
+          </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+            Siemens, Philips, GE, Canon
+          </p>
+</article>
+<!-- Tile 2 -->
+<article class="glass-card rounded-2xl p-7 transition-all duration-300">
+<div class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-primary text-xl">public</span>
+</div>
+<h3 class="font-space text-lg font-bold text-white mb-2">
+            Global marketplace for MedTech talent
+          </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+            On-demand access to certified imaging specialists worldwide.
+          </p>
+</article>
+<!-- Tile 3 -->
+<article class="glass-card rounded-2xl p-7 transition-all duration-300">
+<div class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+</div>
+<h3 class="font-space text-lg font-bold text-white mb-2">
+            Highly secure &amp; quality-assured
+          </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+            MFA, end-to-end encryption, continuous monitoring
+          </p>
+</article>
+<!-- Tile 4 -->
+<article class="glass-card rounded-2xl p-7 transition-all duration-300">
+<div class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-primary text-xl">radiology</span>
+</div>
+<h3 class="font-space text-lg font-bold text-white mb-2">
+            Multi-modality connectivity
+          </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+            MRI, CT and more
+          </p>
+</article>
+<!-- Tile 5 -->
+<article class="glass-card rounded-2xl p-7 transition-all duration-300">
+<div class="w-11 h-11 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center mb-5">
+<span class="material-symbols-outlined text-primary text-xl">bolt</span>
+</div>
+<h3 class="font-space text-lg font-bold text-white mb-2">
+            Plug-and-play — no VPN required
+          </h3>
+<p class="text-sm text-slate-300/90 leading-relaxed">
+            Rapid deployment with zero complex IT overhead.
+          </p>
+</article>
+<!-- Tile 6: Featured EliteCover -->
+<article class="glass-featured rounded-2xl p-7 transition-all duration-300 relative overflow-hidden">
+<div class="flex items-center justify-between mb-5">
+<div class="w-11 h-11 rounded-xl bg-primary/25 border border-primary/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">shield</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/20 text-primary border border-primary/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+              Always included
+            </span>
+</div>
+<h3 class="font-space text-lg font-bold text-white mb-2">
+            EliteCover
+          </h3>
+<p class="text-sm text-slate-200 leading-relaxed">
+            Comprehensive liability insurance for external staff — Always included. Always free.
+          </p>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="relative z-10 w-full rounded-t-xl bg-white/5 dark:bg-white/5 backdrop-blur-xl border-t border-white/10 dark:border-white/10">
+<div class="flex flex-col md:flex-row items-center justify-between w-full max-w-7xl mx-auto px-6 py-8 gap-4">
+<div class="flex items-center gap-4">
+<span class="font-display text-lg font-bold text-white dark:text-white">Remote Elite</span>
+<span class="font-body text-sm text-white/60 dark:text-white/60">© 2025 Remote Elite. All rights reserved.</span>
+</div>
+<nav class="flex flex-wrap items-center gap-6 font-body text-sm">
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#about">About</a>
+<a class="text-white dark:text-white font-medium hover:text-white dark:hover:text-white transition-colors duration-200" href="#membership">Platform</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#privacy">Privacy</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#terms">Terms</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — Expert Diagnostic Imaging. Anywhere.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Public+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #040B14 0%, #0A1626 50%, #071726 100%);
+      color: #E8F1F8;
+      overflow-x: hidden;
+    }
+    .font-headline {
+      font-family: 'Space Grotesk', 'Public Sans', sans-serif;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+    .glass-panel-elevated {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+    @keyframes float-slow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.05); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-20px, 22px) scale(0.96); }
+    }
+    .blob-1 {
+      animation: float-slow 18s ease-in-out infinite;
+    }
+    .blob-2 {
+      animation: float-reverse 22s ease-in-out infinite;
+    }
+    @keyframes dash-flow {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+    .data-stream-path {
+      stroke-dasharray: 6 6;
+      animation: dash-flow 2.4s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative antialiased selection:bg-primary/30 selection:text-white">
+<!-- Ambient Liquid Light Layer -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="blob-1 absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-primary/15 blur-[130px]"></div>
+<div class="blob-2 absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[150px]"></div>
+<div class="blob-1 absolute bottom-0 left-1/4 w-[480px] h-[480px] rounded-full bg-primary/10 blur-[140px]"></div>
+</div>
+<!-- 1. HEADER: Slim Floating Glass Nav Bar -->
+<header class="sticky top-4 z-50 px-4 sm:px-6">
+<nav class="bg-white/5 dark:bg-white/5 backdrop-blur-xl mx-auto rounded-full border border-white/10 dark:border-white/10 shadow-lg dark:shadow-lg flex items-center justify-between w-full max-w-7xl px-6 py-3">
+<a class="font-display text-xl font-bold tracking-tight text-white dark:text-white flex items-center gap-2.5" href="#overview">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_12px_rgba(15,181,216,0.9)]"></span>
+        Remote Elite
+      </a>
+<div class="hidden lg:flex items-center gap-7 font-headline text-sm font-medium tracking-wide">
+<a class="text-white dark:text-white font-semibold hover:text-white dark:hover:text-white transition-colors duration-200" href="#overview">Overview</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#about">About</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#platform">Platform</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#membership">Membership</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#why-us">Why us</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#how-it-works">How it works</a>
+<a class="text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#faq">FAQ</a>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-gradient-to-r from-primary to-primary/80 text-white font-headline text-sm font-semibold shadow-[0_0_20px_rgba(15,181,216,0.4)] hover:shadow-[0_0_28px_rgba(15,181,216,0.65)] active:scale-95 transition-all duration-200" href="#book-demo">
+          Book a demo
+        </a>
+</div>
+</nav>
+</header>
+<main class="relative z-10">
+<!-- 2. HERO SECTION (Full Viewport) -->
+<section class="min-h-[calc(100vh-5rem)] flex items-center py-12 lg:py-20 px-6" id="overview">
+<div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+<!-- Left Column -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-medium uppercase tracking-widest text-white/70">Remote control platform for diagnostic imaging</span>
+</div>
+<h1 class="font-headline text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
+            Remote Elite
+          </h1>
+<p class="font-headline text-2xl sm:text-3xl font-medium text-primary tracking-tight">
+            Expert Diagnostic Imaging. Anywhere.
+          </p>
+<p class="text-base sm:text-lg text-white/70 max-w-xl leading-relaxed">
+            Drive imaging systems in real time — secure, vendor-neutral, built for healthcare networks.
+          </p>
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-primary to-primary/80 text-white font-headline text-sm font-semibold shadow-[0_0_25px_rgba(15,181,216,0.45)] hover:shadow-[0_0_35px_rgba(15,181,216,0.7)] active:scale-95 transition-all duration-200" href="#book-demo">
+<span>Book a demo</span>
+<span class="material-symbols-outlined text-lg" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-white font-headline text-sm font-medium backdrop-blur-md active:scale-95 transition-all duration-200" href="#platform">
+<span>Explore the platform</span>
+</a>
+</div>
+</div>
+<!-- Right Column Visual -->
+<div class="lg:col-span-6 relative">
+<div class="relative w-full max-w-xl mx-auto">
+<!-- Floating Stat Chip: Top Left -->
+<div class="glass-panel-elevated absolute -top-5 -left-2 sm:left-4 z-30 px-4 py-2.5 rounded-2xl flex items-center gap-3">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary shadow-[0_0_10px_#0FB5D8]"></span>
+</span>
+<div class="text-xs">
+<span class="font-semibold text-white tabular-nums">32 scanners</span>
+<span class="text-white/60 ml-1">online</span>
+</div>
+</div>
+<!-- Floating Stat Chip: Bottom Right -->
+<div class="glass-panel-elevated absolute -bottom-4 right-2 sm:right-6 z-30 px-4 py-2.5 rounded-2xl flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#0FB5D8]"></span>
+<div class="text-xs">
+<span class="font-semibold text-white tabular-nums">84 ms</span>
+<span class="text-white/60 ml-1">latency</span>
+</div>
+</div>
+<!-- Main MRI Gantry Glass Frame -->
+<div class="glass-panel rounded-3xl p-3 sm:p-4 relative z-10">
+<div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-background-dark">
+<img class="w-full h-full object-cover opacity-90" data-alt="A sleek, modern MRI scanner gantry inside a dimly lit, ultra-clean clinical imaging suite. Cool desaturated cyan and slate-blue ambient lighting reflects off the smooth white curved scanner housing. Frosted glass aesthetic, deep navy shadows, subtle technological glow, high-resolution architectural medical photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtlzB90_XobDBu4DrUbgteEHkAuosk1mncei9wJp4YiBGUdajU-vr0OdsubVeDjGQAkagfZZ34YvY06ydkKEopK02S3g856mgKGjwvp_h03QKiWeYvVqnE4rYq7wmGqg2cYlECh3VtlWpAyXFiL_s7roMpPqivVaM0QuLfN7GaAE5H9AkOUKM7Bev7zEToHgwbLsBP5eQ67fBAtI45m3IPohKVAIwI-AzH3j1W9IApp3JDslUSXMo53wbGwxxROw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/80">
+<span class="font-headline font-medium tracking-wide">SUITE 04 • 3.0T MRI</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-primary font-medium">LIVE LINK</span>
+</div>
+</div>
+</div>
+<!-- Luminous Curved Data-Stream Line + Floating Remote Console Window -->
+<svg class="hidden sm:block absolute -left-12 top-1/2 -translate-y-1/2 w-32 h-32 z-20 pointer-events-none" fill="none" viewbox="0 0 120 120">
+<path d="M 110 20 Q 40 20, 20 95" fill="none" stroke="rgba(15, 181, 216, 0.35)" stroke-width="1.5"></path>
+<path class="data-stream-path" d="M 110 20 Q 40 20, 20 95" fill="none" stroke="#0FB5D8" stroke-width="2"></path>
+<circle cx="110" cy="20" fill="#0FB5D8" r="4"></circle>
+<circle cx="20" cy="95" fill="#0FB5D8" r="4"></circle>
+</svg>
+<!-- Floating Remote-Console Window -->
+<div class="glass-panel-elevated sm:absolute sm:-left-10 sm:bottom-8 z-20 mt-4 sm:mt-0 w-full sm:w-64 rounded-2xl p-3">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[11px] font-headline font-semibold text-white tracking-wide">REMOTE CONSOLE</span>
+</div>
+<span class="text-[10px] text-white/50 tabular-nums">128-BIT TLS</span>
+</div>
+<div class="rounded-xl overflow-hidden aspect-[16/10] bg-background-dark border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A close-up of a dark-mode diagnostic imaging remote console interface showing crisp grayscale brain MRI axial slices, sequence parameters, and subtle cyan telemetry graphs. Liquid glass UI aesthetic, deep navy background, high-tech clinical precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0WkJKIfg51REBfMW2iL4X1DFhW_YQM9Pu0Lagm9ypgGa_zB8MdQE289DhLexojRmYxoOztZSNRggG1NYMnGDpBnFCo07Lve4jRvihzLDMYFXWB5lA1JqiTtGmf0pRGDDFM0oQR_M6lVU08b0J1zGj4Za7L6uNbMTIYzPBtNQgt7MRgTZrT_3Fh2A8qx3CJjW_H9QVwZV0pPDLCCP7F_R25_9Uku6wULhfQi8fA122Q5wiJUumP9ihx7ao8EYphw"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. ABOUT SECTION -->
+<section class="py-24 px-6" id="about">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Column -->
+<div class="lg:col-span-6 space-y-6">
+<p class="text-xs font-medium uppercase tracking-widest text-primary">About Remote Elite</p>
+<h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+            Built for diagnostic imaging — this is only the beginning
+          </h2>
+<div class="space-y-4 text-base text-white/70 leading-relaxed">
+<p>
+              Remote Elite unifies <strong class="text-white font-medium">Remote Acquisition</strong> and <strong class="text-white font-medium">Remote Support</strong> into a single, vendor-neutral command layer. Experienced technologists can operate MRI and CT consoles from anywhere, eliminating scanner downtime caused by local staffing shortages.
+            </p>
+<p>
+              Whether you need full-shift scan coverage or real-time protocol assistance for complex cases, our encrypted low-latency link gives remote specialists the exact same control as sitting in the control room.
+            </p>
+<p>
+              Need immediate expertise? Book vetted <strong class="text-white font-medium">Elite Stars</strong> directly from our clinical marketplace — matched by modality, OEM system, and subspecialty certification.
+            </p>
+</div>
+</div>
+<!-- Right Column: Glass-Framed Image Card -->
+<div class="lg:col-span-6">
+<div class="glass-panel rounded-3xl p-4">
+<div class="rounded-2xl overflow-hidden aspect-[16/11] bg-background-dark relative">
+<img class="w-full h-full object-cover" data-alt="A calm, modern diagnostic imaging control room with dual high-resolution monitors displaying MRI scans, soft cyan and cool slate ambient lighting, and a sleek dark glass workstation. Desaturated clinical aesthetic, liquid glass reflections, deep navy shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy65__Bst3EcJB0iyr9vRuW7SqXX3c6wQ57Oi0qQlX8hv1ReCPYbSn6ooTVK-aC5eAeySVVl8_Bojx6RZ2TaPA-T1dj3UMlmAPWpovOyxXPU-bZI6LZ11zf_BoywjBfqLAFPB9H1IFMCpoH7y5I7uvcAkTl0WGHhQZPTHfX6NVrqIOZWmsTHilaplD2J9vMLJkChxBu2UBx838omA6pkhCbO7oJ-1G3cvIg3DZU_JsyHXdZxWTRsZ8ftCSuSKiOQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/60 via-transparent to-transparent"></div>
+</div>
+<div class="pt-3 px-2 flex items-center justify-between text-xs text-white/60">
+<span>Centralized remote operations command center</span>
+<span class="text-primary font-medium">Multi-OEM Compatible</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. PLATFORM SECTION -->
+<section class="py-24 px-6" id="platform">
+<div class="max-w-7xl mx-auto space-y-14">
+<!-- Header -->
+<div class="text-center max-w-3xl mx-auto space-y-4">
+<p class="text-xs font-medium uppercase tracking-widest text-primary">Platform</p>
+<h2 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+            Digitize the diagnostic imaging workflow
+          </h2>
+<p class="text-base sm:text-lg text-white/70">
+            From protocol planning to live acquisition and session documentation
+          </p>
+</div>
+<!-- Centerpiece: Large Glass-Framed Scanner-Console Screenshot Card -->
+<div class="glass-panel-elevated rounded-3xl p-4 sm:p-6 max-w-5xl mx-auto">
+<div class="rounded-2xl overflow-hidden aspect-[16/9] bg-background-dark border border-white/10 relative">
+<img class="w-full h-full object-cover" data-alt="A wide-angle UI screenshot of a futuristic dark-mode remote MRI scanner console dashboard. Features a central high-contrast anatomical scan viewer, left-side protocol sequence queue, right-side live video feed of the MRI suite, and subtle glowing cyan status indicators. Liquid glass translucent panels on deep navy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD50C-2SKzXT2besv_wiksuF-rjfHlt02Na_qHv7Mo-Wt7MwRe4OgUQsaye9RyHnWTNllkNuNaaJdYYIahU_4wVZv5aSFtjGAXJlI-Zg00v_ZMMJSTCJUoBPxq68WmuwoZtWWXFLVADLsoHnnH7vEqQLpLsp7f6gj7402lw5BRkXmIRg1VJjiMrSE6EYBHjEnNiOtgCqt_3EeFtAUjxzXgPAIvXnlsarJdy8eF5ANxAvivw0kpbVxzxt1e9h_pagQ"/>
+</div>
+<div class="pt-4 px-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/60">
+<span class="font-headline font-medium text-white/80 text-sm">Remote console experience</span>
+<span>Real-time keyboard, mouse &amp;DICOM telemetry synchronization</span>
+</div>
+</div>
+<!-- Three Frosted-Glass Feature Columns -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Column 1: Planning -->
+<div class="glass-panel rounded-3xl p-7 space-y-5 hover:border-white/25 transition-colors duration-300">
+<div class="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline text-xl font-bold text-white">Planning</h3>
+<p class="text-sm text-white/65 leading-relaxed">
+                Coordinate remote coverage effortlessly across your entire imaging network.
+              </p>
+</div>
+<ul class="space-y-2.5 text-sm text-white/75 pt-2">
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Shared calendars &amp; shift scheduling</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Marketplace booking for Elite Stars</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Automated qualification &amp; OEM checks</span>
+</li>
+</ul>
+</div>
+<!-- Column 2: Acquisition -->
+<div class="glass-panel rounded-3xl p-7 space-y-5 hover:border-white/25 transition-colors duration-300">
+<div class="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline text-xl font-bold text-white">Acquisition</h3>
+<p class="text-sm text-white/65 leading-relaxed">
+                Operate scanners in real time with crystal-clear suite visibility.
+              </p>
+</div>
+<ul class="space-y-2.5 text-sm text-white/75 pt-2">
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Real-time console control &amp; screen share</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Video, chat &amp; multi-camera suite view</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Multi-session parallel support</span>
+</li>
+</ul>
+</div>
+<!-- Column 3: Documentation -->
+<div class="glass-panel rounded-3xl p-7 space-y-5 hover:border-white/25 transition-colors duration-300">
+<div class="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-headline text-xl font-bold text-white">Documentation</h3>
+<p class="text-sm text-white/65 leading-relaxed">
+                Complete auditability, billing, and operational intelligence built in.
+              </p>
+</div>
+<ul class="space-y-2.5 text-sm text-white/75 pt-2">
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Session logs &amp; quality evaluation</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Integrated invoicing &amp; settlement</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0"></span>
+<span>Network-wide BI &amp; utilization reports</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="relative z-10 mt-16 bg-white/5 dark:bg-white/5 backdrop-blur-xl w-full rounded-t-xl border-t border-white/10 dark:border-white/10">
+<div class="flex flex-col md:flex-row items-center justify-between w-full max-w-7xl mx-auto px-6 py-8 gap-4">
+<div class="flex items-center gap-3">
+<span class="font-display text-lg font-bold text-white dark:text-white">Remote Elite</span>
+<span class="text-white/40 text-sm">•</span>
+<span class="font-body text-sm text-white/60">© 2025 Remote Elite. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6 font-body text-sm">
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#about">About</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#platform">Platform</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#privacy">Privacy</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#terms">Terms</a>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#contact">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>

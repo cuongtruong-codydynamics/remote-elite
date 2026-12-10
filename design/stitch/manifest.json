@@ -1,0 +1,130 @@
+{
+  "projectId": "9660619726612847844",
+  "note": "list_screens only returns 2 canvas screens; the other 17 were fetched via download_file/get_screen using known file/screen ids.",
+  "screens": {
+    "marketing-landing-page-top": {
+      "screenId": "a55b60ffc35b4e63b93a07ded467034b",
+      "title": "Remote Elite — Marketing Landing Page (Top)",
+      "screenType": "DESIGN",
+      "htmlFile": "html/marketing-landing-page-top.html",
+      "pngFile": "marketing-landing-page-top.png"
+    },
+    "marketing-landing-page-top-v2": {
+      "screenId": "727b276066d543d889ac132acf10f51c",
+      "title": "Remote Elite — Marketing Landing Page (Top)",
+      "screenType": "PROTOTYPE_V2",
+      "htmlFile": "html/marketing-landing-page-top-v2.html",
+      "pngFile": "error: no screenshot generated for this screen"
+    },
+    "landing-hero-v3": {
+      "screenId": "876c00b1c0a4419d9e3974a10445c7d8",
+      "title": "Remote Elite — Liquid Glass (Brighter)",
+      "htmlFile": "html/landing-hero-v3.html",
+      "pngFile": "landing-hero-v3.png"
+    },
+    "landing-value": {
+      "screenId": "538e3bdd07854a77b4b7dd16e59a796a",
+      "title": "Remote Elite — Marketing Landing Page (Middle)",
+      "htmlFile": "html/landing-value.html",
+      "pngFile": "landing-value.png"
+    },
+    "landing-convert": {
+      "screenId": "dd456ec05121493eab655bf5bcfb0c89",
+      "title": "Remote Elite — Marketing Landing Page (Bottom)",
+      "htmlFile": "html/landing-convert.html",
+      "pngFile": "landing-convert.png"
+    },
+    "login": {
+      "screenId": "56331d7ed7e24829a851fdce60169d24",
+      "title": "Remote Elite — RemoteScan Operations Sign-in",
+      "htmlFile": "html/login.html",
+      "pngFile": "login.png"
+    },
+    "dashboard": {
+      "screenId": "ed2d875989d64d87a1e0b9740a2d29a8",
+      "title": "Remote Elite — RemoteScan Operations Dashboard",
+      "htmlFile": "html/dashboard.html",
+      "pngFile": "dashboard.png"
+    },
+    "live-ops": {
+      "screenId": "0d972e78de564e848cf9e1dad1586444",
+      "title": "Remote Elite — Live Operations (NOC Wallboard)",
+      "htmlFile": "html/live-ops.html",
+      "pngFile": "live-ops.png"
+    },
+    "kvm-grid": {
+      "screenId": "b906a85f81854a22825f2ff1b75fbc90",
+      "title": "Remote Elite — KVM Connections",
+      "htmlFile": "html/kvm-grid.html",
+      "pngFile": "kvm-grid.png"
+    },
+    "session-detail": {
+      "screenId": "b907948844864f9d997b9285a4853347",
+      "title": "Remote Elite — Scanning Session Detail (SES-2407)",
+      "htmlFile": "html/session-detail.html",
+      "pngFile": "session-detail.png"
+    },
+    "facilities": {
+      "screenId": "c3191ed3f5b0485e8a30a3b10e0a051b",
+      "title": "Remote Elite — Facilities Management",
+      "htmlFile": "html/facilities.html",
+      "pngFile": "facilities.png"
+    },
+    "scanners": {
+      "htmlFileId": "ce51a9163d274e3380619c273defd333",
+      "pngFileId": "1d3227f30d074cb28444557b137802f1",
+      "title": "Scanners — Remote Elite · RemoteScan Operations",
+      "htmlFile": "html/scanners.html",
+      "pngFile": "scanners.png"
+    },
+    "technologists": {
+      "htmlFileId": "c8fee1934be04f008b2e63d2ef19b0f9",
+      "pngFileId": "1fa950754ba840a98d6d6935704e4317",
+      "title": "Technologists — Remote Elite · RemoteScan Operations",
+      "htmlFile": "html/technologists.html",
+      "pngFile": "technologists.png"
+    },
+    "sessions": {
+      "htmlFileId": "58b8783bca3d4124b994fd216e22b4c1",
+      "pngFileId": "ffca4966d16b4a99aa3a430304eb01da",
+      "title": "Scanning Sessions — Remote Elite",
+      "htmlFile": "html/sessions.html",
+      "pngFile": "sessions.png"
+    },
+    "time-tracking": {
+      "htmlFileId": "794055da27ad485da9df42e86f99d3b4",
+      "pngFileId": "d80484dd9e33444a87286f30674a9847",
+      "title": "Time Tracking — Remote Elite · RemoteScan Operations",
+      "htmlFile": "html/time-tracking.html",
+      "pngFile": "time-tracking.png"
+    },
+    "users": {
+      "htmlFileId": "abb20d83958e4256a20886217cb24a03",
+      "pngFileId": "a0a2f554d4f242ceabfb85c4c6cea593",
+      "title": "User Management — Remote Elite · RemoteScan Operations",
+      "htmlFile": "html/users.html",
+      "pngFile": "users.png"
+    },
+    "audit-logs": {
+      "htmlFileId": "50604d8397a04cfdab57ac317b6c93f8",
+      "pngFileId": "0fed17cb72b14d46addd7a11be088eae",
+      "title": "Audit Logs — Remote Elite · RemoteScan Operations",
+      "htmlFile": "html/audit-logs.html",
+      "pngFile": "audit-logs.png"
+    },
+    "reports": {
+      "htmlFileId": "11c223d4980a421294d87b5abd8b0f9c",
+      "pngFileId": "0037f086701a414d92b2aae7356ae6b5",
+      "title": "Remote Elite — Reports & Analytics",
+      "htmlFile": "html/reports.html",
+      "pngFile": "reports.png"
+    },
+    "settings": {
+      "htmlFileId": "0eefa10e42c9497e96d148d1282df64d",
+      "pngFileId": "4c32571f92b94a2098bed0c88b80f809",
+      "title": "Settings · Remote Elite — RemoteScan Operations",
+      "htmlFile": "html/settings.html",
+      "pngFile": "settings.png"
+    }
+  }
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — RemoteScan Operations | Sign In</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #0E2138 0%, #122A45 50%, #16324F 100%);
+      color: #E8F1F8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    @keyframes driftSlow {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(28px, -20px) scale(1.06);
+      }
+    }
+
+    @keyframes driftReverse {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(-24px, 22px) scale(0.96);
+      }
+    }
+
+    .blob-drift-1 {
+      animation: driftSlow 18s ease-in-out infinite;
+    }
+
+    .blob-drift-2 {
+      animation: driftReverse 22s ease-in-out infinite;
+    }
+
+    .glass-card-sheen {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        0 24px 64px -12px rgba(4, 11, 20, 0.55);
+    }
+
+    .role-card-selected {
+      background: rgba(15, 181, 216, 0.10);
+      border-color: #0FB5D8;
+      box-shadow:
+        0 0 0 1px rgba(15, 181, 216, 0.45),
+        0 8px 24px -6px rgba(15, 181, 216, 0.22),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .role-card-unselected {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .role-card-unselected:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.20);
+    }
+  </style>
+</head>
+<body class="relative flex items-center justify-center min-h-screen px-6 py-12 antialiased selection:bg-primary/30 selection:text-white">
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="blob-drift-1 absolute -top-32 -left-24 w-[540px] h-[540px] rounded-full bg-primary/20 blur-[130px]"></div>
+<div class="blob-drift-2 absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full bg-teal-400/15 blur-[140px]"></div>
+<div class="blob-drift-1 absolute -bottom-40 left-1/4 w-[500px] h-[500px] rounded-full bg-violet-500/15 blur-[140px]"></div>
+<svg class="absolute inset-0 w-full h-full opacity-35" fill="none" preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900">
+<defs>
+<lineargradient id="streamCyan" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#0FB5D8" stop-opacity="0.55"></stop>
+<stop offset="70%" stop-color="#38BDF8" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="streamViolet" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#818CF8" stop-opacity="0"></stop>
+<stop offset="45%" stop-color="#0FB5D8" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#818CF8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M-120 240 C 260 120, 520 380, 920 210 C 1180 100, 1340 260, 1560 180" stroke="url(#streamCyan)" stroke-width="1.25"></path>
+<path d="M-80 620 C 310 740, 610 490, 980 640 C 1220 735, 1380 560, 1540 610" stroke="url(#streamCyan)" stroke-width="1"></path>
+<path d="M-140 430 C 210 350, 490 540, 860 410 C 1140 310, 1320 470, 1560 390" stroke="url(#streamViolet)" stroke-width="1"></path>
+</svg>
+</div>
+<main class="relative z-10 w-full max-w-[490px] flex flex-col items-center">
+<div class="flex items-center justify-center gap-3 mb-7">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary shadow-[0_0_12px_#0FB5D8]"></span>
+</span>
+<span class="font-headline text-xl font-bold tracking-tight text-white">Remote Elite</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium tracking-wide bg-white/10 border border-white/15 text-primary backdrop-blur-md">
+        RemoteScan Operations
+      </span>
+</div>
+<section class="w-full rounded-2xl bg-white/[0.06] backdrop-blur-2xl border border-white/15 glass-card-sheen p-8">
+<div class="mb-6">
+<h1 class="font-headline text-2xl font-bold tracking-tight text-white">Sign in</h1>
+<p class="mt-1.5 text-sm leading-relaxed text-slate-300/85">
+          Use your organization account. Multifactor authentication is required.
+        </p>
+</div>
+<form class="space-y-6" id="signin-form" onsubmit="event.preventDefault();">
+<fieldset>
+<legend class="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-300/70 mb-3">
+            DEMO — SIGN IN AS
+          </legend>
+<div aria-label="Demo role selection" class="space-y-2.5" role="radiogroup">
+<label class="role-option role-card-selected group relative flex items-center gap-3.5 p-3.5 rounded-xl border cursor-pointer transition-all duration-200" data-role="administrator">
+<input checked="" class="sr-only" name="demo_role" type="radio" value="administrator"/>
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 text-primary">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-sm font-semibold text-white">Administrator</span>
+<span class="text-xs text-slate-400">·</span>
+<span class="text-xs font-medium text-primary">Dr. Ada Tran</span>
+</div>
+<p class="text-xs text-slate-300/80 truncate mt-0.5">All facilities, users and configuration</p>
+</div>
+<div class="radio-indicator flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-primary/20 transition-colors">
+<span class="radio-dot h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8] transition-transform scale-100"></span>
+</div>
+</label>
+<label class="role-option role-card-unselected group relative flex items-center gap-3.5 p-3.5 rounded-xl border cursor-pointer transition-all duration-200" data-role="supervisor">
+<input class="sr-only" name="demo_role" type="radio" value="supervisor"/>
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-slate-300 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">supervisor_account</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-sm font-semibold text-white">Supervisor</span>
+<span class="text-xs text-slate-400">·</span>
+<span class="text-xs font-medium text-slate-300">Marcus Webb</span>
+</div>
+<p class="text-xs text-slate-300/75 truncate mt-0.5">Assigned facilities, approvals</p>
+</div>
+<div class="radio-indicator flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-white/25 bg-transparent transition-colors">
+<span class="radio-dot h-2.5 w-2.5 rounded-full bg-primary transition-transform scale-0"></span>
+</div>
+</label>
+<label class="role-option role-card-unselected group relative flex items-center gap-3.5 p-3.5 rounded-xl border cursor-pointer transition-all duration-200" data-role="technologist">
+<input class="sr-only" name="demo_role" type="radio" value="technologist"/>
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-slate-300 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">biotech</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-sm font-semibold text-white">Technologist</span>
+<span class="text-xs text-slate-400">·</span>
+<span class="text-xs font-medium text-slate-300">June Park</span>
+</div>
+<p class="text-xs text-slate-300/75 truncate mt-0.5">Attendance, scanners, sessions</p>
+</div>
+<div class="radio-indicator flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-white/25 bg-transparent transition-colors">
+<span class="radio-dot h-2.5 w-2.5 rounded-full bg-primary transition-transform scale-0"></span>
+</div>
+</label>
+<label class="role-option role-card-unselected group relative flex items-center gap-3.5 p-3.5 rounded-xl border cursor-pointer transition-all duration-200" data-role="facility_user">
+<input class="sr-only" name="demo_role" type="radio" value="facility_user"/>
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/5 border border-white/10 text-slate-300 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-sm font-semibold text-white">Facility user</span>
+<span class="text-xs text-slate-400">·</span>
+<span class="text-xs font-medium text-slate-300">Leah Fischer</span>
+</div>
+<p class="text-xs text-slate-300/75 truncate mt-0.5">One facility, read-only monitoring</p>
+</div>
+<div class="radio-indicator flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-white/25 bg-transparent transition-colors">
+<span class="radio-dot h-2.5 w-2.5 rounded-full bg-primary transition-transform scale-0"></span>
+</div>
+</label>
+</div>
+</fieldset>
+<button class="w-full py-3.5 px-5 rounded-xl font-headline text-sm font-semibold text-slate-950 bg-gradient-to-r from-primary via-cyan-400 to-teal-300 shadow-[0_8px_28px_-4px_rgba(15,181,216,0.45)] hover:shadow-[0_12px_32px_-4px_rgba(15,181,216,0.65)] hover:brightness-105 active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+<span>Continue with organization account</span>
+<span aria-hidden="true" class="text-base leading-none">→</span>
+</button>
+</form>
+<div class="mt-6 pt-5 border-t border-white/10 flex items-start gap-2.5 text-xs leading-relaxed text-slate-300/70">
+<span class="material-symbols-outlined text-[16px] text-primary/80 shrink-0 mt-0.5">verified_user</span>
+<p>Signing in does not clock you in. Development build — synthetic data only, no patient information.</p>
+</div>
+</section>
+</main>
+<script>
+    document.querySelectorAll('.role-option').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.role-option').forEach((item) => {
+          item.classList.remove('role-card-selected');
+          item.classList.add('role-card-unselected');
+
+          const iconBox = item.querySelector('div:first-of-type');
+          iconBox.classList.remove('bg-primary/15', 'border-primary/30', 'text-primary');
+          iconBox.classList.add('bg-white/5', 'border-white/10', 'text-slate-300');
+
+          const indicator = item.querySelector('.radio-indicator');
+          indicator.classList.remove('border-primary', 'bg-primary/20');
+          indicator.classList.add('border-white/25', 'bg-transparent');
+
+          const dot = item.querySelector('.radio-dot');
+          dot.classList.remove('scale-100', 'shadow-[0_0_8px_#0FB5D8]');
+          dot.classList.add('scale-0');
+        });
+
+        card.classList.remove('role-card-unselected');
+        card.classList.add('role-card-selected');
+
+        const activeIconBox = card.querySelector('div:first-of-type');
+        activeIconBox.classList.remove('bg-white/5', 'border-white/10', 'text-slate-300');
+        activeIconBox.classList.add('bg-primary/15', 'border-primary/30', 'text-primary');
+
+        const activeIndicator = card.querySelector('.radio-indicator');
+        activeIndicator.classList.remove('border-white/25', 'bg-transparent');
+        activeIndicator.classList.add('border-primary', 'bg-primary/20');
+
+        const activeDot = card.querySelector('.radio-dot');
+        activeDot.classList.remove('scale-0');
+        activeDot.classList.add('scale-100', 'shadow-[0_0_8px_#0FB5D8]');
+
+        const radio = card.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+      });
+    });
+  </script>
+</body></html>

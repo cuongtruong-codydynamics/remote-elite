@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — Remote Diagnostic Imaging Platform</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #0E2138 0%, #122A45 45%, #16324F 100%);
+      color: #E8F1F8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-space {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Liquid Glass Panel */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 18px 40px -15px rgba(4, 11, 20, 0.45);
+    }
+
+    .glass-panel-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-panel-hover:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(15, 181, 216, 0.35);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+        0 20px 45px -12px rgba(15, 181, 216, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* Glass Input Well */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E8F1F8;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(159, 178, 200, 0.6);
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: #0FB5D8;
+      box-shadow: 0 0 0 3px rgba(15, 181, 216, 0.2);
+    }
+
+    /* Cyan Gradient CTA */
+    .btn-cyan-gradient {
+      background: linear-gradient(135deg, #0FB5D8 0%, #14B8A6 100%);
+      box-shadow: 0 8px 28px -6px rgba(15, 181, 216, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-cyan-gradient:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 34px -4px rgba(15, 181, 216, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan-gradient:active {
+      transform: scale(0.98);
+    }
+
+    /* Glass Ghost Button */
+    .btn-glass-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-glass-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Ambient Drifting Blobs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -25px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.97); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-35px, -20px) scale(1.06); }
+    }
+
+    .blob-1 { animation: floatSlow 22s ease-in-out infinite; }
+    .blob-2 { animation: floatReverse 26s ease-in-out infinite; }
+    .blob-3 { animation: floatSlow 30s ease-in-out infinite reverse; }
+
+    /* Traveling Cyan Pulse along Connector Line */
+    @keyframes pulseTravel {
+      0% { left: -8%; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { left: 108%; opacity: 0; }
+    }
+
+    .connector-pulse {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 96px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #0FB5D8, #E8F1F8, transparent);
+      box-shadow: 0 0 14px 2px rgba(15, 181, 216, 0.8);
+      border-radius: 9999px;
+      animation: pulseTravel 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Custom Select Arrow */
+    select.glass-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239FB2C8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      background-size: 1.1rem;
+      padding-right: 2.5rem;
+      appearance: none;
+    }
+
+    select.glass-input option {
+      background-color: #0E2138;
+      color: #E8F1F8;
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-primary/30 selection:text-white">
+<!-- Ambient Background Layer: Organic Blobs & Luminous Current Lines -->
+<div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Top-left cyan/teal organic blob -->
+<div class="blob-1 absolute -top-32 -left-24 w-[38rem] h-[38rem] rounded-full opacity-25 blur-[110px]" style="background: radial-gradient(circle, rgba(15,181,216,0.55) 0%, rgba(20,184,166,0.2) 55%, transparent 75%);"></div>
+<!-- Mid-right soft violet/cyan organic blob -->
+<div class="blob-2 absolute top-[32%] -right-32 w-[42rem] h-[42rem] rounded-full opacity-20 blur-[120px]" style="background: radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(15,181,216,0.25) 50%, transparent 75%);"></div>
+<!-- Bottom-left deep teal/cyan organic blob -->
+<div class="blob-3 absolute bottom-[-10%] left-[15%] w-[36rem] h-[36rem] rounded-full opacity-20 blur-[115px]" style="background: radial-gradient(circle, rgba(15,181,216,0.45) 0%, rgba(56,189,248,0.18) 55%, transparent 75%);"></div>
+<!-- Meandering Luminous Current Lines -->
+<svg class="absolute inset-0 w-full h-full opacity-35" fill="none" preserveaspectratio="none" viewbox="0 0 1440 2200">
+<defs>
+<lineargradient id="currentGrad1" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#0FB5D8" stop-opacity="0.45"></stop>
+<stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="currentGrad2" x1="100%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#14B8A6" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M-80 180 C 320 260, 480 60, 860 190 C 1180 300, 1320 140, 1520 220" stroke="url(#currentGrad1)" stroke-width="1.25"></path>
+<path d="M-60 760 C 260 660, 560 920, 940 780 C 1220 680, 1360 840, 1520 790" stroke="url(#currentGrad2)" stroke-width="1.25"></path>
+<path d="M-100 1420 C 280 1560, 620 1280, 980 1450 C 1240 1570, 1380 1390, 1540 1460" stroke="url(#currentGrad1)" stroke-width="1.25"></path>
+<path d="M-40 1980 C 340 1880, 740 2080, 1140 1940 C 1320 1880, 1440 1960, 1540 1940" stroke="url(#currentGrad2)" stroke-width="1.25"></path>
+</svg>
+</div>
+<!-- Sticky Floating Glass TopNavBar -->
+<header class="sticky top-4 z-50 px-4 sm:px-6">
+<nav class="sticky top-4 mx-auto rounded-full bg-white/5 dark:bg-white/5 backdrop-blur-xl border border-white/10 dark:border-white/10 shadow-lg dark:shadow-lg flex items-center justify-between w-full max-w-7xl mx-auto px-6 py-3">
+<!-- Brand Logo -->
+<a class="font-display text-xl font-bold tracking-tight text-white dark:text-white flex items-center gap-2.5 shrink-0" href="#">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_12px_#0FB5D8]"></span>
+<span>Remote Elite</span>
+</a>
+<!-- Desktop Navigation Links -->
+<div class="hidden md:flex items-center gap-7">
+<a class="font-headline text-sm font-medium tracking-wide text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#about">About</a>
+<a class="font-headline text-sm font-medium tracking-wide text-white dark:text-white font-semibold hover:text-white dark:hover:text-white transition-colors duration-200" href="#how-it-works">Platform</a>
+<a class="font-headline text-sm font-medium tracking-wide text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#planning">Planning</a>
+<a class="font-headline text-sm font-medium tracking-wide text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#acquisition">Acquisition</a>
+<a class="font-headline text-sm font-medium tracking-wide text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#faq">Documentation</a>
+<a class="font-headline text-sm font-medium tracking-wide text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-colors duration-200" href="#book-demo">Contact</a>
+</div>
+<!-- Trailing Primary Action + Mobile Menu Button -->
+<div class="flex items-center gap-3">
+<a class="btn-cyan-gradient text-white font-headline text-sm font-semibold px-5 py-2 rounded-full active:scale-95 transition-transform duration-150" href="#book-demo">
+          Book a demo
+        </a>
+<button aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-xl leading-none">menu</span>
+</button>
+</div>
+</nav>
+<!-- Mobile Dropdown Menu -->
+<div class="hidden md:hidden mt-2 mx-auto max-w-7xl rounded-2xl glass-panel p-4 space-y-2" id="mobile-menu">
+<a class="block px-4 py-2 rounded-xl text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors" href="#about">About</a>
+<a class="block px-4 py-2 rounded-xl text-sm font-semibold text-white bg-white/10" href="#how-it-works">Platform</a>
+<a class="block px-4 py-2 rounded-xl text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors" href="#planning">Planning</a>
+<a class="block px-4 py-2 rounded-xl text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors" href="#acquisition">Acquisition</a>
+<a class="block px-4 py-2 rounded-xl text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors" href="#faq">Documentation</a>
+<a class="block px-4 py-2 rounded-xl text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 transition-colors" href="#book-demo">Contact</a>
+</div>
+</header>
+<main class="relative z-10">
+<!-- SECTION 1: HOW IT WORKS -->
+<section class="pt-24 pb-20 sm:pt-28 sm:pb-24 px-4 sm:px-6" id="how-it-works">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="text-center max-w-3xl mx-auto mb-16">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">How it works</p>
+<h2 class="font-space text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
+            From suite to remote console in three steps
+          </h2>
+<p class="text-base sm:text-lg text-[#9FB2C8] leading-relaxed">
+            A remote control platform for your own staff and external imaging professionals.
+          </p>
+</div>
+<!-- 3-Step Cards with Luminous Connector Line -->
+<div class="relative">
+<!-- Connector Line (Desktop) -->
+<div class="hidden lg:block absolute top-1/2 left-[12%] right-[12%] h-[1px] -translate-y-1/2 bg-gradient-to-r from-primary/10 via-primary/45 to-primary/10 overflow-hidden z-0">
+<div class="connector-pulse"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 relative z-10">
+<!-- Step 01 -->
+<div class="glass-panel glass-panel-hover rounded-2xl p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-space tabular-nums text-sm font-bold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3.5 py-1.5 rounded-full">
+                    01
+                  </span>
+<div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">hub</span>
+</div>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-3">
+                  Connect your systems
+                </h3>
+<p class="text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+                  Create your profile, invite technologists, and plug in imaging systems — no VPN required.
+                </p>
+</div>
+<div class="mt-8 pt-5 border-t border-white/10 flex items-center gap-2 text-xs text-[#9FB2C8]">
+<span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+<span>Zero-trust edge bridge</span>
+</div>
+</div>
+<!-- Step 02 -->
+<div class="glass-panel glass-panel-hover rounded-2xl p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-space tabular-nums text-sm font-bold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3.5 py-1.5 rounded-full">
+                    02
+                  </span>
+<div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+</div>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-3">
+                  Plan &amp; book talent
+                </h3>
+<p class="text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+                  Schedule internal staff or book Elite Stars from the marketplace for each slot.
+                </p>
+</div>
+<div class="mt-8 pt-5 border-t border-white/10 flex items-center gap-2 text-xs text-[#9FB2C8]">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8]"></span>
+<span>Unified shift &amp; modality calendar</span>
+</div>
+</div>
+<!-- Step 03 -->
+<div class="glass-panel glass-panel-hover rounded-2xl p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-8">
+<span class="font-space tabular-nums text-sm font-bold tracking-widest text-primary bg-primary/10 border border-primary/25 px-3.5 py-1.5 rounded-full">
+                    03
+                  </span>
+<div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">radiology</span>
+</div>
+</div>
+<h3 class="font-space text-xl font-bold text-white mb-3">
+                  Acquire remotely
+                </h3>
+<p class="text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+                  Drive the console in real time — protocols, patient care, and quality from anywhere.
+                </p>
+</div>
+<div class="mt-8 pt-5 border-t border-white/10 flex items-center gap-2 text-xs text-[#9FB2C8]">
+<span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+<span>Sub-50ms console &amp; audio-video</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CTAs Below Cards -->
+<div class="mt-14 flex flex-wrap items-center justify-center gap-4">
+<a class="btn-cyan-gradient text-white font-headline text-sm sm:text-base font-semibold px-7 py-3.5 rounded-full inline-flex items-center gap-2" href="#book-demo">
+<span>Book a demo</span>
+<span class="material-symbols-outlined text-lg leading-none">arrow_forward</span>
+</a>
+<a class="btn-glass-ghost text-white font-headline text-sm sm:text-base font-medium px-7 py-3.5 rounded-full inline-flex items-center gap-2" href="#book-demo">
+<span>Become a member</span>
+</a>
+</div>
+</div>
+</section>
+<!-- SECTION 2: BOOK A DEMO -->
+<section class="py-20 sm:py-24 px-4 sm:px-6" id="book-demo">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+<!-- Left Column -->
+<div class="lg:col-span-5 lg:pt-6">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">Book a demo</p>
+<h2 class="font-space text-3xl sm:text-4xl font-bold tracking-tight text-white mb-5 leading-tight">
+              See remote diagnostic imaging in action
+            </h2>
+<p class="text-base text-[#9FB2C8] leading-relaxed mb-8">
+              Tell us about your sites and systems — we’ll schedule a live walkthrough with your team.
+            </p>
+<!-- 3 Checkmark Bullets -->
+<ul class="space-y-4 mb-10">
+<li class="flex items-start gap-3.5">
+<span class="mt-0.5 w-6 h-6 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-base leading-none">check</span>
+</span>
+<span class="text-sm sm:text-base text-[#E8F1F8]">Live console control &amp; multi-camera suite view</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="mt-0.5 w-6 h-6 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-base leading-none">check</span>
+</span>
+<span class="text-sm sm:text-base text-[#E8F1F8]">Vendor-neutral imaging connectivity</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="mt-0.5 w-6 h-6 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-base leading-none">check</span>
+</span>
+<span class="text-sm sm:text-base text-[#E8F1F8]">Security, workflow, and marketplace overview</span>
+</li>
+</ul>
+<!-- Contact Line -->
+<div class="glass-panel rounded-2xl p-5 inline-flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-xl">mail</span>
+</div>
+<div>
+<p class="text-xs text-[#9FB2C8]">Prefer email?</p>
+<a class="text-sm font-semibold text-white hover:text-primary transition-colors" href="mailto:hello@remoteelite.com">
+                  hello@remoteelite.com
+                </a>
+</div>
+</div>
+</div>
+<!-- Right Column: Frosted Glass Demo Request Form -->
+<div class="lg:col-span-7">
+<form class="glass-panel rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6" id="demo-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-medium text-[#9FB2C8] mb-2" for="full-name">Full name</label>
+<input class="glass-input w-full rounded-xl px-4 py-3 text-sm" id="full-name" name="full-name" placeholder="Dr. Elena Vance" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-[#9FB2C8] mb-2" for="work-email">Work email</label>
+<input class="glass-input w-full rounded-xl px-4 py-3 text-sm" id="work-email" name="work-email" placeholder="elena.vance@imagingcenter.org" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-medium text-[#9FB2C8] mb-2" for="organization">Organization</label>
+<input class="glass-input w-full rounded-xl px-4 py-3 text-sm" id="organization" name="organization" placeholder="Metro Diagnostic Network" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-[#9FB2C8] mb-2" for="role">Role</label>
+<select class="glass-input w-full rounded-xl px-4 py-3 text-sm" id="role" name="role" required="">
+<option disabled="" selected="" value="">Select your role</option>
+<option value="director">Director of Radiology / Imaging</option>
+<option value="operations">Operations / Site Manager</option>
+<option value="technologist">Lead MRI / CT Technologist</option>
+<option value="it">IT / PACS / Biomedical Engineering</option>
+<option value="executive">Executive / Procurement</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-[#9FB2C8] mb-2" for="systems-count">
+                  Number of imaging systems <span class="text-[#9FB2C8]/60">(optional)</span>
+</label>
+<input class="glass-input w-full rounded-xl px-4 py-3 text-sm" id="systems-count" name="systems-count" placeholder="e.g., 4 MRI, 3 CT across 2 sites" type="text"/>
+</div>
+<!-- Glass Chip Checkboxes -->
+<div>
+<p class="block text-xs font-medium text-[#9FB2C8] mb-3">What are you interested in?</p>
+<div class="flex flex-wrap gap-2.5">
+<label class="cursor-pointer">
+<input class="sr-only peer" name="interests" type="checkbox" value="own-staff"/>
+<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 border border-white/15 text-[#9FB2C8] peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-white transition-all select-none hover:bg-white/10">
+<span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span>
+                      Remote acquisition with our own staff
+                    </span>
+</label>
+<label class="cursor-pointer">
+<input class="sr-only peer" name="interests" type="checkbox" value="marketplace"/>
+<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 border border-white/15 text-[#9FB2C8] peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-white transition-all select-none hover:bg-white/10">
+<span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span>
+                      Marketplace — Elite Stars
+                    </span>
+</label>
+<label class="cursor-pointer">
+<input class="sr-only peer" name="interests" type="checkbox" value="support"/>
+<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 border border-white/15 text-[#9FB2C8] peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-white transition-all select-none hover:bg-white/10">
+<span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span>
+                      Remote support &amp; training
+                    </span>
+</label>
+<label class="cursor-pointer">
+<input class="sr-only peer" name="interests" type="checkbox" value="multi-site"/>
+<span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 border border-white/15 text-[#9FB2C8] peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-white transition-all select-none hover:bg-white/10">
+<span class="w-1.5 h-1.5 rounded-full bg-current opacity-70"></span>
+                      Multi-site network rollout
+                    </span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-[#9FB2C8] mb-2" for="message">Message</label>
+<textarea class="glass-input w-full rounded-xl px-4 py-3 text-sm resize-none" id="message" name="message" placeholder="Share your scanner vendors, target go-live timeline, or any specific workflow goals..." rows="3"></textarea>
+</div>
+<div class="pt-1">
+<button class="btn-cyan-gradient w-full text-white font-headline text-sm sm:text-base font-semibold py-3.5 px-6 rounded-full flex items-center justify-center gap-2" type="submit">
+<span>Request a demo</span>
+<span class="material-symbols-outlined text-lg leading-none">send</span>
+</button>
+<p class="mt-3 text-center text-xs text-[#9FB2C8]/80">
+                  By submitting this form, you agree to our Privacy Policy. We never share your clinical or contact data.
+                </p>
+</div>
+<!-- Submission Confirmation Banner (hidden by default) -->
+<div class="hidden rounded-xl bg-[#34D399]/10 border border-[#34D399]/30 p-4 text-sm text-[#E8F1F8] flex items-center gap-3" id="demo-success">
+<span class="material-symbols-outlined text-[#34D399]">check_circle</span>
+<span>Thank you! Your demo request has been received. Our clinical operations team will reach out within one business day.</span>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: FAQ -->
+<section class="py-20 sm:py-24 px-4 sm:px-6" id="faq">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-10">
+<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-3">FAQ</p>
+<h2 class="font-space text-3xl sm:text-4xl font-bold tracking-tight text-white mb-8">
+            Answers to your questions
+          </h2>
+<!-- Glass Pill Category Tabs -->
+<div aria-label="FAQ categories" class="inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full glass-panel" role="tablist">
+<button aria-selected="true" class="faq-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-primary/20 text-white border border-primary/40 shadow-[0_0_16px_rgba(15,181,216,0.25)] transition-all" data-faq-tab="Security" role="tab" type="button">
+              Security
+            </button>
+<button aria-selected="false" class="faq-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#9FB2C8] hover:text-white border border-transparent transition-all" data-faq-tab="Technical" role="tab" type="button">
+              Technical
+            </button>
+<button aria-selected="false" class="faq-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#9FB2C8] hover:text-white border border-transparent transition-all" data-faq-tab="Legal" role="tab" type="button">
+              Legal
+            </button>
+<button aria-selected="false" class="faq-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#9FB2C8] hover:text-white border border-transparent transition-all" data-faq-tab="Process" role="tab" type="button">
+              Process
+            </button>
+</div>
+</div>
+<!-- Accordion of 4 Frosted Glass Q&A Items -->
+<div class="space-y-4" id="faq-accordion">
+<!-- Item 1 (Open by default) -->
+<div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all" data-category="Security">
+<button aria-expanded="true" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4" type="button">
+<span class="font-space text-base sm:text-lg font-semibold text-white">
+                Does the platform meet security and data protection requirements?
+              </span>
+<span class="material-symbols-outlined text-primary transition-transform duration-200 rotate-180 shrink-0">expand_more</span>
+</button>
+<div class="faq-content px-6 pb-6 text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+              Yes. Remote Elite is built on a zero-trust architecture with end-to-end TLS 1.3 encryption, hardware-backed multi-factor authentication (MFA), and role-based access control. All sessions are fully audited and compliant with HIPAA and GDPR standards, ensuring patient data never leaves your clinical perimeter.
+            </div>
+</div>
+<!-- Item 2 (Collapsed) -->
+<div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all" data-category="Technical">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4" type="button">
+<span class="font-space text-base sm:text-lg font-semibold text-white">
+                Is VPN or access to the internal network required to connect scanners?
+              </span>
+<span class="material-symbols-outlined text-[#9FB2C8] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+              No VPN or inbound firewall ports are required. Our lightweight edge appliance establishes an outbound-only, encrypted tunnel from the scanner console to the Remote Elite cloud, keeping your internal hospital network completely isolated.
+            </div>
+</div>
+<!-- Item 3 (Collapsed) -->
+<div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all" data-category="Technical">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4" type="button">
+<span class="font-space text-base sm:text-lg font-semibold text-white">
+                Can scanners from different manufacturers be connected?
+              </span>
+<span class="material-symbols-outlined text-[#9FB2C8] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+              Yes. Remote Elite is vendor-neutral and supports MRI and CT consoles across Siemens Healthineers, GE HealthCare, Philips, and Canon Medical Systems—all unified within a single remote operator workspace.
+            </div>
+</div>
+<!-- Item 4 (Collapsed) -->
+<div class="faq-item glass-panel rounded-2xl overflow-hidden transition-all" data-category="Process">
+<button aria-expanded="false" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4" type="button">
+<span class="font-space text-base sm:text-lg font-semibold text-white">
+                What are the minimum on-site technical requirements?
+              </span>
+<span class="material-symbols-outlined text-[#9FB2C8] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div class="faq-content hidden px-6 pb-6 text-sm sm:text-base text-[#9FB2C8] leading-relaxed">
+              You only need a standard broadband internet connection (minimum 25 Mbps symmetrical recommended), power for the compact edge bridge, and an on-site clinical assistant for patient positioning and contrast administration.
+            </div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- SECTION 4: FOOTER -->
+<footer class="relative z-10 mt-12 w-full rounded-t-xl bg-white/5 dark:bg-white/5 backdrop-blur-xl border-t border-white/10 dark:border-white/10">
+<div class="max-w-7xl mx-auto px-6 py-12 sm:py-14">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+<!-- Brand Column -->
+<div class="md:col-span-6 space-y-3">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_10px_#0FB5D8]"></span>
+<span class="font-display text-lg font-bold text-white dark:text-white">Remote Elite</span>
+</div>
+<p class="font-space text-sm font-medium text-[#E8F1F8]">
+            Expert Diagnostic Imaging. Anywhere.
+          </p>
+<p class="text-sm text-white/60 dark:text-white/60 max-w-md leading-relaxed">
+            A secure, vendor-neutral remote operations platform connecting imaging suites with qualified technologists in real time.
+          </p>
+</div>
+<!-- Support Column -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-semibold uppercase tracking-widest text-white/80">Support</h3>
+<ul class="space-y-2.5 font-body text-sm">
+<li>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#faq">Help Center</a>
+</li>
+<li>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#book-demo">Contact</a>
+</li>
+<li>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#book-demo">Book a demo</a>
+</li>
+</ul>
+</div>
+<!-- Legal Column -->
+<div class="md:col-span-3 space-y-3">
+<h3 class="text-xs font-semibold uppercase tracking-widest text-white/80">Legal</h3>
+<ul class="space-y-2.5 font-body text-sm">
+<li>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#imprint">Imprint</a>
+</li>
+<li>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#privacy">Privacy</a>
+</li>
+<li>
+<a class="text-white/60 dark:text-white/60 hover:text-white dark:hover:text-white transition-colors duration-200" href="#cookies">Cookie settings</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom Row -->
+<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60 dark:text-white/60">
+<p>© 2026 Remote Elite</p>
+<p>Inspired by modern remote imaging platforms</p>
+</div>
+</div>
+</footer>
+<!-- Interactive Vanilla JS -->
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    // Demo Form Submission
+    const demoForm = document.getElementById('demo-form');
+    const demoSuccess = document.getElementById('demo-success');
+    if (demoForm && demoSuccess) {
+      demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        demoSuccess.classList.remove('hidden');
+        demoForm.reset();
+      });
+    }
+
+    // FAQ Accordion Toggle
+    const faqTriggers = document.querySelectorAll('.faq-trigger');
+    faqTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const content = trigger.nextElementSibling;
+        const icon = trigger.querySelector('.material-symbols-outlined');
+
+        // Close all items
+        faqTriggers.forEach((otherTrigger) => {
+          otherTrigger.setAttribute('aria-expanded', 'false');
+          otherTrigger.nextElementSibling.classList.add('hidden');
+          const otherIcon = otherTrigger.querySelector('.material-symbols-outlined');
+          otherIcon.classList.remove('rotate-180', 'text-primary');
+          otherIcon.classList.add('text-[#9FB2C8]');
+        });
+
+        // Open clicked item if it was closed
+        if (!isExpanded) {
+          trigger.setAttribute('aria-expanded', 'true');
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180', 'text-primary');
+          icon.classList.remove('text-[#9FB2C8]');
+        }
+      });
+    });
+
+    // FAQ Category Tab Visual State
+    const faqTabs = document.querySelectorAll('.faq-tab');
+    faqTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        faqTabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'faq-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[#9FB2C8] hover:text-white border border-transparent transition-all';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'faq-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-primary/20 text-white border border-primary/40 shadow-[0_0_16px_rgba(15,181,216,0.25)] transition-all';
+      });
+    });
+  </script>
+</body></html>
