@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scanning Sessions — Remote Elite</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    :root {
+      --ocean-top: #0E2138;
+      --ocean-bottom: #16324F;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, var(--ocean-top) 0%, #122943 50%, var(--ocean-bottom) 100%);
+      color: #E8F1F8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-mono-id {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Liquid Glass Surfaces */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 36px -8px rgba(4, 11, 20, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+    .glass-rail {
+      background: rgba(14, 33, 56, 0.55);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 8px 0 32px rgba(4, 11, 20, 0.35);
+    }
+    .glass-topbar {
+      background: rgba(14, 33, 56, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 28px rgba(4, 11, 20, 0.25);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E8F1F8;
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: rgba(15, 181, 216, 0.6);
+      box-shadow: 0 0 0 3px rgba(15, 181, 216, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Primary Luminous Button */
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #0FB5D8 0%, #14B8A6 100%);
+      box-shadow: 0 0 20px rgba(15, 181, 216, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn-primary-glow:hover {
+      box-shadow: 0 0 28px rgba(15, 181, 216, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Active Nav Glow */
+    .nav-active-glow {
+      background: linear-gradient(90deg, rgba(15, 181, 216, 0.16) 0%, rgba(15, 181, 216, 0.02) 100%);
+      box-shadow: inset 2px 0 0 #0FB5D8, 0 0 18px rgba(15, 181, 216, 0.12);
+    }
+
+    /* Ambient Organic Blobs */
+    .blob-cyan {
+      background: radial-gradient(circle, rgba(15, 181, 216, 0.22) 0%, rgba(15, 181, 216, 0) 70%);
+      filter: blur(70px);
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    .blob-teal {
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, rgba(20, 184, 166, 0) 70%);
+      filter: blur(80px);
+      animation: drift 28s ease-in-out infinite alternate-reverse;
+    }
+    .blob-violet {
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(139, 92, 246, 0) 70%);
+      filter: blur(90px);
+      animation: drift 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    /* Semantic Status Chips */
+    .chip-amber {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: #FCD34D;
+    }
+    .chip-cyan {
+      background: rgba(15, 181, 216, 0.14);
+      border: 1px solid rgba(15, 181, 216, 0.32);
+      color: #67E8F9;
+    }
+    .chip-mint {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #6EE7B7;
+    }
+    .chip-rose {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.30);
+      color: #FDA4AF;
+    }
+    .chip-slate {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #CBD5E1;
+    }
+
+    .row-rose-tint {
+      background: rgba(251, 113, 133, 0.06);
+    }
+    .row-rose-tint:hover {
+      background: rgba(251, 113, 133, 0.11);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-primary/30 selection:text-white">
+<!-- Ambient Liquid Light Layer -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="blob-cyan absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full"></div>
+<div class="blob-teal absolute top-1/3 -right-24 w-[480px] h-[480px] rounded-full"></div>
+<div class="blob-violet absolute -bottom-32 left-1/3 w-[560px] h-[560px] rounded-full"></div>
+<!-- Faint Luminous Current-Lines -->
+<svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="stream1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#14B8A6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M 0 180 Q 420 110 860 210 T 1680 160" fill="none" stroke="url(#stream1)" stroke-width="1"></path>
+<path d="M 0 540 Q 520 620 980 480 T 1680 560" fill="none" stroke="url(#stream1)" stroke-width="1"></path>
+</svg>
+</div>
+<div class="relative z-10 flex min-h-screen">
+<!-- Left Sidebar Glass Rail -->
+<aside class="glass-rail fixed left-0 top-0 h-screen w-64 px-3 py-4 z-40 flex flex-col justify-between hidden lg:flex">
+<div class="flex flex-col h-full">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2.5 mb-4">
+<div class="w-9 h-9 rounded-xl btn-primary-glow flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-xl">radiology</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-white tracking-tight leading-tight">Remote Elite</div>
+<div class="text-[11px] text-slate-400 tracking-wide truncate">RemoteScan Operations</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex-1 space-y-0.5 overflow-y-auto pr-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">sensors</span>
+<span>Live Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">desktop_windows</span>
+<span>KVM Connections</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">apartment</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">medical_services</span>
+<span>Scanners</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">group</span>
+<span>Technologists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">schedule</span>
+<span>Time Tracking</span>
+</a>
+<!-- ACTIVE: Scanning Sessions -->
+<a class="nav-active-glow flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-primary font-semibold border-l-2 border-primary pl-3 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">radiology</span>
+<span>Scanning Sessions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">manage_accounts</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">history</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
+<!-- Top Bar -->
+<header class="glass-topbar sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3">
+<!-- Left: Facility Dropdown + Global Search -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<select class="glass-input rounded-xl pl-3.5 pr-8 py-1.5 text-sm font-medium text-slate-200 appearance-none cursor-pointer">
+<option class="bg-slate-900">All facilities</option>
+<option class="bg-slate-900">Harborview</option>
+<option class="bg-slate-900">Riverside</option>
+<option class="bg-slate-900">Summit</option>
+</select>
+<span class="material-symbols-outlined text-slate-400 text-base absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative hidden sm:block w-72">
+<span class="material-symbols-outlined text-slate-400 text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="glass-input w-full rounded-xl pl-9 pr-4 py-1.5 text-sm placeholder:text-slate-400" placeholder="Search sessions, scanners, staff…" type="text"/>
+</div>
+</div>
+<!-- Right: Shift Chip, Notification Bell, Profile -->
+<div class="flex items-center gap-4">
+<div class="chip-mint rounded-full px-3 py-1 text-xs font-medium flex items-center gap-2 tabular-nums">
+<span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+<span>On shift · 3h 12m</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-xl hover:bg-white/10 transition-colors text-slate-300 hover:text-white">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8]"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-xs font-semibold text-primary">
+              AT
+            </div>
+<div class="hidden md:block text-left">
+<div class="text-xs font-semibold text-white leading-tight">Dr. Ada Tran · Administrator</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 px-6 py-7 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="font-headline text-3xl font-bold text-white tracking-tight">Scanning Sessions</h1>
+<p class="text-sm text-slate-300 mt-1 tabular-nums">Today · 18 sessions · 5 active</p>
+</div>
+<button class="btn-primary-glow rounded-full px-5 py-2.5 text-sm font-semibold text-white inline-flex items-center gap-2 self-start sm:self-auto active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New session</span>
+</button>
+</div>
+<!-- Toolbar -->
+<div class="glass-panel rounded-2xl p-4 space-y-3.5">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Search Input -->
+<div class="relative flex-1 min-w-[240px]">
+<span class="material-symbols-outlined text-slate-400 text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+<input class="glass-input w-full rounded-xl pl-10 pr-4 py-2 text-sm placeholder:text-slate-400" id="sessionSearch" placeholder="Search session id, scanner, technologist…" type="text"/>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<select class="glass-input rounded-xl pl-3.5 pr-9 py-2 text-sm text-slate-200 appearance-none cursor-pointer" id="statusFilter">
+<option class="bg-slate-900" value="all">Status: All</option>
+<option class="bg-slate-900" value="Requested">Requested</option>
+<option class="bg-slate-900" value="Assigned">Assigned</option>
+<option class="bg-slate-900" value="Connected">Connected</option>
+<option class="bg-slate-900" value="In progress">In progress</option>
+<option class="bg-slate-900" value="Completed">Completed</option>
+<option class="bg-slate-900" value="Disconnected">Disconnected</option>
+</select>
+<span class="material-symbols-outlined text-slate-400 text-base absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Facility Filter -->
+<div class="relative">
+<select class="glass-input rounded-xl pl-3.5 pr-9 py-2 text-sm text-slate-200 appearance-none cursor-pointer" id="facilityFilter">
+<option class="bg-slate-900" value="all">Facility: All</option>
+<option class="bg-slate-900" value="Harborview">Harborview</option>
+<option class="bg-slate-900" value="Riverside">Riverside</option>
+<option class="bg-slate-900" value="Summit">Summit</option>
+</select>
+<span class="material-symbols-outlined text-slate-400 text-base absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Date Chip -->
+<div class="glass-input rounded-xl px-3.5 py-2 text-sm text-slate-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-[17px] text-primary">calendar_today</span>
+<span>Today</span>
+</div>
+</div>
+<!-- Status Count Chips -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<button class="status-chip chip-amber rounded-full px-3 py-1 text-xs font-medium flex items-center gap-1.5 hover:brightness-110 transition-all tabular-nums" data-status="Requested">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+<span>Requested 3</span>
+</button>
+<button class="status-chip chip-cyan rounded-full px-3 py-1 text-xs font-medium flex items-center gap-1.5 hover:brightness-110 transition-all tabular-nums" data-status="Connected">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+<span>Connected 1</span>
+</button>
+<button class="status-chip chip-cyan rounded-full px-3 py-1 text-xs font-medium flex items-center gap-1.5 hover:brightness-110 transition-all tabular-nums" data-status="In progress">
+<span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+<span>In progress 4</span>
+</button>
+<button class="status-chip chip-mint rounded-full px-3 py-1 text-xs font-medium flex items-center gap-1.5 hover:brightness-110 transition-all tabular-nums" data-status="Completed">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+<span>Completed 9</span>
+</button>
+<button class="status-chip chip-rose rounded-full px-3 py-1 text-xs font-medium flex items-center gap-1.5 hover:brightness-110 transition-all tabular-nums" data-status="Disconnected">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+<span>Disconnected 1</span>
+</button>
+</div>
+</div>
+<!-- Frosted Glass Data Table -->
+<div class="glass-panel rounded-2xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+<th class="py-3.5 px-5">Session</th>
+<th class="py-3.5 px-4">Scanner</th>
+<th class="py-3.5 px-4">Facility</th>
+<th class="py-3.5 px-4">Technologist</th>
+<th class="py-3.5 px-4">Status</th>
+<th class="py-3.5 px-4">Started</th>
+<th class="py-3.5 px-4">Duration</th>
+<th class="py-3.5 px-4">Connection</th>
+<th class="py-3.5 px-5 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/10 text-sm" id="sessionsTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Harborview" data-status="Requested">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2415</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">CT-3 · Philips Incisive</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">CT</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Harborview</td>
+<td class="py-3.5 px-4 text-slate-400 italic">unassigned</td>
+<td class="py-3.5 px-4">
+<span class="chip-amber rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      Requested
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-400 tabular-nums">—</td>
+<td class="py-3.5 px-4 text-amber-300 font-medium tabular-nums">6m waiting</td>
+<td class="py-3.5 px-4 text-slate-400">—</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Riverside" data-status="Assigned">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2414</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">MRI-2 · GE Signa</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">MRI</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Riverside</td>
+<td class="py-3.5 px-4 text-slate-200">Leah Fischer</td>
+<td class="py-3.5 px-4">
+<span class="chip-slate rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      Assigned
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-400 tabular-nums">—</td>
+<td class="py-3.5 px-4 text-slate-400 tabular-nums">—</td>
+<td class="py-3.5 px-4 text-slate-400">—</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Riverside" data-status="In progress">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2407</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">MRI-1 · Siemens Vida</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">MRI</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Riverside</td>
+<td class="py-3.5 px-4 text-slate-200">June Park</td>
+<td class="py-3.5 px-4">
+<span class="chip-cyan rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(15,181,216,0.2)]">
+<span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+                      In progress
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-300 tabular-nums">09:08</td>
+<td class="py-3.5 px-4 text-slate-200 tabular-nums">42m</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
+                      online
+                    </span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Summit" data-status="In progress">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2411</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">MRI-3 · Philips Ingenia</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">MRI</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Summit</td>
+<td class="py-3.5 px-4 text-slate-200">Owen Brooks</td>
+<td class="py-3.5 px-4">
+<span class="chip-cyan rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5 shadow-[0_0_12px_rgba(15,181,216,0.2)]">
+<span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+                      In progress
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-300 tabular-nums">09:32</td>
+<td class="py-3.5 px-4 text-slate-200 tabular-nums">18m</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
+                      online
+                    </span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Harborview" data-status="Connected">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2409</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">MRI-4 · Siemens Sola</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">MRI</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Harborview</td>
+<td class="py-3.5 px-4 text-slate-200">Dana Cole</td>
+<td class="py-3.5 px-4">
+<span class="chip-cyan rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      Connected
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-300 tabular-nums">09:44</td>
+<td class="py-3.5 px-4 text-slate-200 tabular-nums">6m</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-amber-300">
+<span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.7)]"></span>
+                      degraded
+                    </span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Summit" data-status="Completed">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2398</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">US-1 · GE Logiq</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">US</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Summit</td>
+<td class="py-3.5 px-4 text-slate-200">Priya Nair</td>
+<td class="py-3.5 px-4">
+<span class="chip-mint rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      Completed
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-300 tabular-nums">07:15</td>
+<td class="py-3.5 px-4 text-slate-200 tabular-nums">48m</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
+                      online
+                    </span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 7 (Faint Rose Tint) -->
+<tr class="row-rose-tint transition-colors" data-facility="Riverside" data-status="Disconnected">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2401</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">CT-1 · Canon Aquilion</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">CT</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Riverside</td>
+<td class="py-3.5 px-4 text-slate-200">Tomás Herrera</td>
+<td class="py-3.5 px-4">
+<span class="chip-rose rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      Disconnected
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-300 tabular-nums">08:20</td>
+<td class="py-3.5 px-4 text-slate-200 tabular-nums">12m</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-rose-300">
+<span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.7)]"></span>
+                      disconnected
+                    </span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-white/5 transition-colors" data-facility="Riverside" data-status="Completed">
+<td class="py-3.5 px-5 font-mono-id text-xs font-semibold text-white">SES-2405</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="text-slate-100 font-medium">MRI-2 · GE Signa</span>
+<span class="chip-slate rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">MRI</span>
+</div>
+</td>
+<td class="py-3.5 px-4 text-slate-300">Riverside</td>
+<td class="py-3.5 px-4 text-slate-200">Sam Whitfield</td>
+<td class="py-3.5 px-4">
+<span class="chip-mint rounded-full px-2.5 py-0.5 text-xs font-medium inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      Completed
+                    </span>
+</td>
+<td class="py-3.5 px-4 text-slate-300 tabular-nums">08:47</td>
+<td class="py-3.5 px-4 text-slate-200 tabular-nums">31m</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
+                      online
+                    </span>
+</td>
+<td class="py-3.5 px-5 text-right">
+<button class="text-xs font-medium text-primary hover:text-white px-2.5 py-1 rounded-lg hover:bg-white/10 transition-colors">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer -->
+<div class="border-t border-white/10 px-5 py-3.5 flex items-center justify-between text-xs text-slate-400">
+<div class="tabular-nums">1–8 of 18</div>
+<div class="flex items-center gap-1.5">
+<button class="glass-input rounded-lg px-2.5 py-1 text-slate-400 hover:text-white disabled:opacity-40" disabled="">Previous</button>
+<button class="rounded-lg px-2.5 py-1 bg-primary/20 border border-primary/40 text-primary font-semibold">1</button>
+<button class="glass-input rounded-lg px-2.5 py-1 text-slate-300 hover:text-white">2</button>
+<button class="glass-input rounded-lg px-2.5 py-1 text-slate-300 hover:text-white">3</button>
+<button class="glass-input rounded-lg px-2.5 py-1 text-slate-300 hover:text-white">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('sessionSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const facilityFilter = document.getElementById('facilityFilter');
+    const statusChips = document.querySelectorAll('.status-chip');
+    const rows = document.querySelectorAll('#sessionsTableBody tr');
+
+    function filterRows() {
+      const q = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      const facility = facilityFilter.value;
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        const rowStatus = row.getAttribute('data-status');
+        const rowFacility = row.getAttribute('data-facility');
+
+        const matchesSearch = !q || text.includes(q);
+        const matchesStatus = status === 'all' || rowStatus === status;
+        const matchesFacility = facility === 'all' || rowFacility === facility;
+
+        row.style.display = (matchesSearch && matchesStatus && matchesFacility) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterRows);
+    statusFilter.addEventListener('change', filterRows);
+    facilityFilter.addEventListener('change', filterRows);
+
+    statusChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const targetStatus = chip.getAttribute('data-status');
+        statusFilter.value = statusFilter.value === targetStatus ? 'all' : targetStatus;
+        filterRows();
+      });
+    });
+  </script>
+</body></html>

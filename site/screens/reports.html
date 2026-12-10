@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — Reports &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(160deg, #0E2138 0%, #112842 45%, #16324F 100%);
+      color: #E8F1F8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-headline {
+      font-family: var(--font-headline);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(0, 0, 0, 0.32);
+    }
+    .glass-shell {
+      background: rgba(14, 33, 56, 0.55);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    .glass-chip-mint {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: #34D399;
+    }
+    .glass-chip-cyan {
+      background: rgba(15, 181, 216, 0.14);
+      border: 1px solid rgba(15, 181, 216, 0.35);
+      color: #0FB5D8;
+    }
+    .btn-cyan-gradient {
+      background: linear-gradient(135deg, #0FB5D8 0%, #14B8A6 100%);
+      box-shadow: 0 4px 20px -2px rgba(15, 181, 216, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-cyan-gradient:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 26px -2px rgba(15, 181, 216, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+    }
+    .active-nav-glow {
+      background: linear-gradient(90deg, rgba(15, 181, 216, 0.16) 0%, rgba(15, 181, 216, 0.02) 100%);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.04); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 22px) scale(0.97); }
+    }
+    .blob-1 { animation: floatSlow 18s ease-in-out infinite; }
+    .blob-2 { animation: floatReverse 22s ease-in-out infinite; }
+    .blob-3 { animation: floatSlow 26s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+  </style>
+</head>
+<body class="antialiased selection:bg-primary/30 selection:text-white">
+<!-- Ambient Liquid Glass Background -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Organic glowing blobs -->
+<div class="blob-1 absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full opacity-30 blur-[110px]" style="background: radial-gradient(circle, #0FB5D8 0%, transparent 70%);"></div>
+<div class="blob-2 absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full opacity-25 blur-[130px]" style="background: radial-gradient(circle, #14B8A6 0%, transparent 70%);"></div>
+<div class="blob-3 absolute -bottom-40 left-1/3 w-[540px] h-[540px] rounded-full opacity-20 blur-[130px]" style="background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);"></div>
+<!-- Luminous current-lines meandering behind layout -->
+<svg class="absolute inset-0 w-full h-full opacity-20" fill="none" preserveaspectratio="none" viewbox="0 0 1440 900">
+<path d="M-80 210 C 240 120, 480 340, 820 220 C 1100 120, 1280 280, 1520 190" stroke="url(#streamGrad1)" stroke-width="1.25"></path>
+<path d="M-60 540 C 290 640, 560 410, 910 530 C 1160 615, 1320 440, 1540 500" stroke="url(#streamGrad2)" stroke-width="1"></path>
+<path d="M120 920 C 380 740, 640 780, 960 640 C 1180 540, 1340 620, 1500 580" stroke="url(#streamGrad1)" stroke-dasharray="6 8" stroke-width="0.9"></path>
+<defs>
+<lineargradient id="streamGrad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#0FB5D8" stop-opacity="0.7"></stop>
+<stop offset="70%" stop-color="#14B8A6" stop-opacity="0.6"></stop>
+<stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="streamGrad2" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+<stop offset="45%" stop-color="#0FB5D8" stop-opacity="0.55"></stop>
+<stop offset="100%" stop-color="#14B8A6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- App Shell -->
+<div class="relative z-10 flex min-h-screen">
+<!-- Left Glass Sidebar (SideNavBar) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 px-3 py-4 z-40 fixed left-0 top-0 rounded-none glass-shell border-r border-white/10 shadow-lg shadow-black/20">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2.5 mb-4">
+<div class="w-9 h-9 rounded-xl btn-cyan-gradient flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-xl" data-icon="radiology">radiology</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-white tracking-tight leading-tight truncate">Remote Elite</div>
+<div class="text-[11px] text-white/55 tracking-wide truncate">RemoteScan Operations</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 overflow-y-auto space-y-0.5 pr-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="sensors">sensors</span>
+<span>Live Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="desktop_windows">desktop_windows</span>
+<span>KVM Connections</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="apartment">apartment</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="medical_services">medical_services</span>
+<span>Scanners</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="group">group</span>
+<span>Technologists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="schedule">schedule</span>
+<span>Time Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="radiology">radiology</span>
+<span>Scanning Sessions</span>
+</a>
+<!-- ACTIVE: Reports -->
+<a class="flex items-center gap-3 py-2 pr-3 rounded-r-xl text-sm text-primary font-semibold border-l-2 border-primary pl-3 active-nav-glow transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px] text-primary" data-icon="assessment" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="manage_accounts">manage_accounts</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="history">history</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[19px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+<!-- Top Glass Bar (TopNavBar) - No border-b per Shell Border Ban -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 glass-shell shadow-lg shadow-black/20">
+<!-- Left: Facility Selector & Global Search -->
+<div class="flex items-center gap-3 flex-1 max-w-2xl">
+<!-- Mobile menu button -->
+<button class="lg:hidden p-2 rounded-xl bg-white/5 text-white/80 hover:bg-white/10" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="menu">menu</span>
+</button>
+<!-- All facilities dropdown -->
+<div class="relative">
+<button class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-sm text-white/90 hover:bg-white/10 transition-colors" id="facilityBtn" type="button">
+<span class="material-symbols-outlined text-[17px] text-primary" data-icon="apartment">apartment</span>
+<span class="whitespace-nowrap" id="facilityLabel">All facilities</span>
+<span class="material-symbols-outlined text-[17px] text-white/50" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden absolute left-0 mt-2 w-48 rounded-xl glass-panel py-1.5 z-50" id="facilityMenu">
+<button class="facility-opt w-full text-left px-3.5 py-2 text-sm text-white/90 hover:bg-white/10" data-val="All facilities" type="button">All facilities</button>
+<button class="facility-opt w-full text-left px-3.5 py-2 text-sm text-white/75 hover:bg-white/10" data-val="Riverside Medical" type="button">Riverside Medical</button>
+<button class="facility-opt w-full text-left px-3.5 py-2 text-sm text-white/75 hover:bg-white/10" data-val="Summit Imaging" type="button">Summit Imaging</button>
+<button class="facility-opt w-full text-left px-3.5 py-2 text-sm text-white/75 hover:bg-white/10" data-val="Harborview Clinic" type="button">Harborview Clinic</button>
+</div>
+</div>
+<!-- Global Search Input -->
+<div class="relative flex-1 max-w-md hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-white/45" data-icon="search">search</span>
+<input class="w-full pl-9 pr-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-sm text-white placeholder-white/40 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/40 transition-all" placeholder="Search reports, scanners, technologists..." type="text"/>
+</div>
+</div>
+<!-- Right: Shift Chip, Notification Bell, Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full glass-chip-mint text-xs font-medium tabular-nums">
+<span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+<span>On shift · 3h 12m</span>
+</div>
+<button class="relative p-2 rounded-xl bg-white/[0.05] border border-white/10 text-white/75 hover:bg-white/10 hover:text-white transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-xs font-semibold text-primary">AT</div>
+<div class="hidden xl:block text-right">
+<div class="text-xs font-medium text-white/95 leading-tight">Dr. Ada Tran · Administrator</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 px-6 py-7 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- 1. Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl sm:text-3xl font-headline font-bold text-white tracking-tight">Reports</h1>
+<p class="text-sm text-white/60 mt-1">Operational analytics · updated 5m ago</p>
+</div>
+<div class="flex items-center gap-3">
+<!-- Date-range chip -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl glass-panel text-sm text-white/85 hover:bg-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[17px] text-primary" data-icon="calendar_today">calendar_today</span>
+<span>Last 30 days</span>
+<span class="material-symbols-outlined text-[17px] text-white/50" data-icon="expand_more">expand_more</span>
+</button>
+<!-- Export cyan gradient button with dropdown -->
+<div class="relative">
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl btn-cyan-gradient text-sm font-semibold text-white transition-all active:scale-95" id="exportBtn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+<span>Export</span>
+<span class="material-symbols-outlined text-[17px] text-white/85" data-icon="expand_more">expand_more</span>
+</button>
+<div class="hidden absolute right-0 mt-2 w-40 rounded-xl glass-panel py-1.5 z-50" id="exportMenu">
+<button class="w-full text-left px-3.5 py-2 text-sm text-white/90 hover:bg-white/10 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="table_chart">table_chart</span>
+<span>Export CSV</span>
+</button>
+<button class="w-full text-left px-3.5 py-2 text-sm text-white/90 hover:bg-white/10 flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. KPI Row (4 frosted glass stat cards) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- KPI 1 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-white/55">Scans completed</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="radiology">radiology</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-3xl font-headline font-bold text-white tabular-nums">1,284</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium glass-chip-mint tabular-nums">+8.2%</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-white/55">Avg session duration</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="timer">timer</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-3xl font-headline font-bold text-white tabular-nums">34m</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium glass-chip-mint tabular-nums">-4.1%</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-white/55">KVM uptime</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="desktop_windows">desktop_windows</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-3xl font-headline font-bold text-white tabular-nums">99.2%</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium glass-chip-mint tabular-nums">+0.3%</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-white/55">Tech utilization</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="group">group</span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="text-3xl font-headline font-bold text-white tabular-nums">78%</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-medium glass-chip-mint tabular-nums">+5.6%</span>
+</div>
+</div>
+</section>
+<!-- 3. Charts Grid (2x2 frosted glass panels) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<!-- Panel 1: Sessions per day -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-base font-headline font-semibold text-white">Sessions per day</h2>
+<p class="text-xs text-white/50 mt-0.5">30-day rolling volume</p>
+</div>
+<span class="px-2.5 py-1 rounded-full text-xs font-medium glass-chip-cyan tabular-nums">Peak: 62</span>
+</div>
+<div class="relative h-52 w-full">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 520 180">
+<defs>
+<lineargradient id="areaCyan" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0.38"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0.0"></stop>
+</lineargradient>
+<filter height="200%" id="glowDot" width="200%" x="-50%" y="-50%">
+<fegaussianblur result="blur" stddeviation="4"></fegaussianblur>
+<femerge>
+<femergenode in="blur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Subtle horizontal grid lines -->
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="500" y1="35" y2="35"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="500" y1="85" y2="85"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" x1="0" x2="500" y1="135" y2="135"></line>
+<!-- Area fill -->
+<path d="M 0 128 C 35 120, 55 95, 85 102 C 115 108, 135 80, 170 86 C 205 92, 225 65, 260 72 C 295 78, 320 55, 355 62 C 390 68, 420 42, 455 48 C 475 51, 488 32, 500 28 L 500 160 L 0 160 Z" fill="url(#areaCyan)"></path>
+<!-- Smooth line -->
+<path d="M 0 128 C 35 120, 55 95, 85 102 C 115 108, 135 80, 170 86 C 205 92, 225 65, 260 72 C 295 78, 320 55, 355 62 C 390 68, 420 42, 455 48 C 475 51, 488 32, 500 28" fill="none" stroke="#0FB5D8" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Final glowing data point labeled 62 -->
+<circle cx="500" cy="28" fill="#0FB5D8" fill-opacity="0.25" r="9"></circle>
+<circle cx="500" cy="28" fill="#0FB5D8" filter="url(#glowDot)" r="4.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<rect fill="rgba(15, 181, 216, 0.25)" height="18" rx="6" stroke="rgba(15, 181, 216, 0.6)" width="32" x="478" y="2"></rect>
+<text class="tabular-nums" fill="#FFFFFF" font-size="11" font-weight="600" text-anchor="middle" x="494" y="14">62</text>
+<!-- X-axis labels -->
+<text fill="rgba(255,255,255,0.45)" font-size="10" x="0" y="176">Day 1</text>
+<text fill="rgba(255,255,255,0.45)" font-size="10" x="165" y="176">Day 10</text>
+<text fill="rgba(255,255,255,0.45)" font-size="10" x="330" y="176">Day 20</text>
+<text fill="rgba(255,255,255,0.45)" font-size="10" x="475" y="176">Day 30</text>
+</svg>
+</div>
+</div>
+<!-- Panel 2: Scans by modality -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-base font-headline font-semibold text-white">Scans by modality</h2>
+<p class="text-xs text-white/50 mt-0.5">Distribution across imaging types</p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-around gap-6 my-auto">
+<!-- Donut Chart -->
+<div class="relative w-44 h-44 shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 160 160">
+<circle cx="80" cy="80" fill="none" r="60" stroke="rgba(255,255,255,0.06)" stroke-width="18"></circle>
+<!-- MRI 54% (circumference = 376.99, 54% = 203.57) -->
+<circle cx="80" cy="80" fill="none" r="60" stroke="#0FB5D8" stroke-dasharray="203.57 376.99" stroke-dashoffset="0" stroke-linecap="butt" stroke-width="18"></circle>
+<!-- CT 31% (31% = 116.87) -->
+<circle cx="80" cy="80" fill="none" r="60" stroke="#8B5CF6" stroke-dasharray="116.87 376.99" stroke-dashoffset="-203.57" stroke-linecap="butt" stroke-width="18"></circle>
+<!-- US 15% (15% = 56.55) -->
+<circle cx="80" cy="80" fill="none" r="60" stroke="#14B8A6" stroke-dasharray="56.55 376.99" stroke-dashoffset="-320.44" stroke-linecap="butt" stroke-width="18"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-headline font-bold text-white tabular-nums">1,284</span>
+<span class="text-[11px] text-white/50 uppercase tracking-wider">Total</span>
+</div>
+</div>
+<!-- Clean Legend -->
+<div class="space-y-3.5 w-full max-w-[200px]">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full" style="background:#0FB5D8;"></span>
+<span class="text-white/85">MRI</span>
+</div>
+<span class="font-semibold text-white tabular-nums">54%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full" style="background:#8B5CF6;"></span>
+<span class="text-white/85">CT</span>
+</div>
+<span class="font-semibold text-white tabular-nums">31%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2.5">
+<span class="w-3 h-3 rounded-full" style="background:#14B8A6;"></span>
+<span class="text-white/85">US</span>
+</div>
+<span class="font-semibold text-white tabular-nums">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 3: Sessions by facility -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-base font-headline font-semibold text-white">Sessions by facility</h2>
+<p class="text-xs text-white/50 mt-0.5">Completed remote scans per site</p>
+</div>
+</div>
+<div class="space-y-3.5">
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/85 font-medium">Riverside</span>
+<span class="text-white font-semibold tabular-nums">512</span>
+</div>
+<div class="h-2.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
+<div class="h-full rounded-full" style="width: 100%; background: linear-gradient(90deg, #0FB5D8 0%, #14B8A6 100%);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/85 font-medium">Summit</span>
+<span class="text-white font-semibold tabular-nums">388</span>
+</div>
+<div class="h-2.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
+<div class="h-full rounded-full" style="width: 75.8%; background: linear-gradient(90deg, #0FB5D8 0%, #14B8A6 100%);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/85 font-medium">Harborview</span>
+<span class="text-white font-semibold tabular-nums">196</span>
+</div>
+<div class="h-2.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
+<div class="h-full rounded-full" style="width: 38.3%; background: linear-gradient(90deg, #0FB5D8 0%, #14B8A6 100%);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/85 font-medium">Northgate</span>
+<span class="text-white font-semibold tabular-nums">108</span>
+</div>
+<div class="h-2.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
+<div class="h-full rounded-full" style="width: 21.1%; background: linear-gradient(90deg, #0FB5D8 0%, #14B8A6 100%);"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/85 font-medium">Cascade</span>
+<span class="text-white font-semibold tabular-nums">80</span>
+</div>
+<div class="h-2.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
+<div class="h-full rounded-full" style="width: 15.6%; background: linear-gradient(90deg, #0FB5D8 0%, #14B8A6 100%);"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel 4: Utilization by hour -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-base font-headline font-semibold text-white">Utilization by hour</h2>
+<p class="text-xs text-white/50 mt-0.5">Peak window 10:00–12:00</p>
+</div>
+<span class="px-2.5 py-1 rounded-full text-xs font-medium glass-chip-cyan tabular-nums">Peak 94%</span>
+</div>
+<div class="h-48 flex items-end justify-between gap-1.5 pt-4">
+<!-- 6:00 to 18:00 (13 bars) -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/15" style="height: 28%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums">6:00</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/20" style="height: 42%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums"></span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/25" style="height: 60%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums">8:00</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/30" style="height: 76%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums"></span>
+</div>
+<!-- 10:00 Peak -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-primary shadow-[0_0_18px_rgba(15,181,216,0.65)]" style="height: 92%;"></div>
+<span class="text-[10px] text-primary font-semibold tabular-nums">10:00</span>
+</div>
+<!-- 11:00 Peak -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-primary shadow-[0_0_20px_rgba(15,181,216,0.75)]" style="height: 96%;"></div>
+<span class="text-[10px] text-primary font-semibold tabular-nums"></span>
+</div>
+<!-- 12:00 Peak -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-primary shadow-[0_0_18px_rgba(15,181,216,0.65)]" style="height: 89%;"></div>
+<span class="text-[10px] text-primary font-semibold tabular-nums">12:00</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/30" style="height: 74%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums"></span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/25" style="height: 68%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums">14:00</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/25" style="height: 62%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums"></span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/20" style="height: 50%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums">16:00</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/15" style="height: 36%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums"></span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full rounded-t-lg bg-white/15" style="height: 24%;"></div>
+<span class="text-[10px] text-white/45 tabular-nums">18:00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Bottom Full-Width Glass Panel: Top technologists -->
+<section class="glass-panel rounded-2xl p-6">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h2 class="text-base font-headline font-semibold text-white">Top technologists</h2>
+<p class="text-xs text-white/50 mt-0.5">Highest scan throughput &amp; KVM reliability</p>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-white/50">
+<th class="py-3 pr-4 font-medium">Rank</th>
+<th class="py-3 px-4 font-medium">Name</th>
+<th class="py-3 px-4 font-medium">Modality</th>
+<th class="py-3 px-4 font-medium text-right">Scans</th>
+<th class="py-3 px-4 font-medium text-right">Avg duration</th>
+<th class="py-3 pl-4 font-medium text-right">Uptime</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/[0.06] text-sm">
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-primary tabular-nums">1</td>
+<td class="py-3.5 px-4 font-medium text-white">June Park</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs glass-chip-cyan">MRI</span></td>
+<td class="py-3.5 px-4 text-right font-semibold text-white tabular-nums">214</td>
+<td class="py-3.5 px-4 text-right text-white/80 tabular-nums">36m</td>
+<td class="py-3.5 pl-4 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs glass-chip-mint tabular-nums">99.6%</span></td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-white/75 tabular-nums">2</td>
+<td class="py-3.5 px-4 font-medium text-white">Owen Brooks</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs bg-white/10 border border-white/15 text-white/85">CT</span></td>
+<td class="py-3.5 px-4 text-right font-semibold text-white tabular-nums">198</td>
+<td class="py-3.5 px-4 text-right text-white/80 tabular-nums">28m</td>
+<td class="py-3.5 pl-4 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs glass-chip-mint tabular-nums">99.1%</span></td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-white/75 tabular-nums">3</td>
+<td class="py-3.5 px-4 font-medium text-white">Priya Nair</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs bg-white/10 border border-white/15 text-white/85">US</span></td>
+<td class="py-3.5 px-4 text-right font-semibold text-white tabular-nums">164</td>
+<td class="py-3.5 px-4 text-right text-white/80 tabular-nums">22m</td>
+<td class="py-3.5 pl-4 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs glass-chip-mint tabular-nums">99.8%</span></td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 pr-4 font-semibold text-white/75 tabular-nums">4</td>
+<td class="py-3.5 px-4 font-medium text-white">Tomás Herrera</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs glass-chip-cyan">MRI+CT</span></td>
+<td class="py-3.5 px-4 text-right font-semibold text-white tabular-nums">141</td>
+<td class="py-3.5 px-4 text-right text-white/80 tabular-nums">31m</td>
+<td class="py-3.5 pl-4 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs glass-chip-mint tabular-nums">98.7%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    const facilityBtn = document.getElementById('facilityBtn');
+    const facilityMenu = document.getElementById('facilityMenu');
+    const facilityLabel = document.getElementById('facilityLabel');
+    const exportBtn = document.getElementById('exportBtn');
+    const exportMenu = document.getElementById('exportMenu');
+
+    facilityBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      facilityMenu.classList.toggle('hidden');
+      exportMenu?.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.facility-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        facilityLabel.textContent = btn.dataset.val;
+        facilityMenu.classList.add('hidden');
+      });
+    });
+
+    exportBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      exportMenu.classList.toggle('hidden');
+      facilityMenu?.classList.add('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      facilityMenu?.classList.add('hidden');
+      exportMenu?.classList.add('hidden');
+    });
+  </script>
+</body></html>

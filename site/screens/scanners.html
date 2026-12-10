@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scanners — Remote Elite · RemoteScan Operations</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #0E2138 0%, #112944 45%, #16324F 100%);
+      color: #E8F1F8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-label {
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(4, 11, 20, 0.45);
+    }
+    .glass-rail {
+      background: rgba(14, 33, 56, 0.55);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+    }
+    .glass-topbar {
+      background: rgba(14, 33, 56, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+    .glass-input:focus {
+      border-color: #0FB5D8;
+      box-shadow: 0 0 0 2px rgba(15, 181, 216, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.05); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 22px) scale(0.96); }
+    }
+    .blob-1 { animation: floatSlow 18s ease-in-out infinite; }
+    .blob-2 { animation: floatReverse 22s ease-in-out infinite; }
+    .blob-3 { animation: floatSlow 26s ease-in-out infinite; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="antialiased selection:bg-primary/30 selection:text-white">
+<!-- Ambient Liquid Light Background -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="blob-1 absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full opacity-25 blur-[110px]" style="background: radial-gradient(circle, #0FB5D8 0%, transparent 70%);"></div>
+<div class="blob-2 absolute top-1/3 -right-28 w-[480px] h-[480px] rounded-full opacity-20 blur-[120px]" style="background: radial-gradient(circle, #2DD4BF 0%, transparent 70%);"></div>
+<div class="blob-3 absolute -bottom-36 left-1/3 w-[540px] h-[540px] rounded-full opacity-15 blur-[130px]" style="background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);"></div>
+<!-- Faint luminous current-lines -->
+<svg class="absolute inset-0 w-full h-full opacity-20" fill="none" preserveaspectratio="none" viewbox="0 0 1440 900">
+<path d="M-80 220 C 260 140, 480 340, 820 260 C 1120 190, 1280 290, 1520 210" stroke="url(#lineGrad1)" stroke-width="1.2"></path>
+<path d="M-60 540 C 320 460, 560 640, 920 520 C 1180 430, 1320 560, 1520 480" stroke="url(#lineGrad2)" stroke-width="1"></path>
+<path d="M-40 760 C 380 690, 680 820, 1040 720 C 1260 660, 1380 740, 1520 700" stroke="url(#lineGrad1)" stroke-width="0.9"></path>
+<defs>
+<lineargradient id="lineGrad1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.65"></stop>
+<stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="lineGrad2" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<div class="relative z-10 flex min-h-screen">
+<!-- Left Sidebar: SideNavBar -->
+<aside class="hidden lg:flex flex-col h-screen w-64 px-3 py-4 z-40 fixed left-0 top-0 glass-rail">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2 mb-5">
+<div class="w-9 h-9 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center shadow-[0_0_16px_rgba(15,181,216,0.3)]">
+<span class="material-symbols-outlined text-primary text-xl">radiology</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-[#E8F1F8] tracking-tight leading-tight">Remote Elite</div>
+<div class="text-[11px] text-[#9FB2C8] truncate">RemoteScan Operations</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex-1 overflow-y-auto space-y-1 pr-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">sensors</span>
+<span>Live Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">desktop_windows</span>
+<span>KVM Connections</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+<span>Facilities</span>
+</a>
+<!-- Active: Scanners -->
+<a class="flex items-center gap-3 py-2 pr-3 rounded-r-xl text-sm text-primary font-semibold border-l-2 border-primary pl-3 bg-primary/10 shadow-[0_0_20px_rgba(15,181,216,0.18)] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span>Scanners</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Technologists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span>Time Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">radiology</span>
+<span>Scanning Sessions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">manage_accounts</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 lg:pl-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 glass-topbar">
+<!-- Left: Facility Dropdown + Search -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<select aria-label="All facilities" class="glass-input rounded-xl pl-3.5 pr-8 py-1.5 text-sm text-[#E8F1F8] appearance-none cursor-pointer">
+<option class="bg-[#0E2138]">All facilities</option>
+<option class="bg-[#0E2138]">Riverside</option>
+<option class="bg-[#0E2138]">Summit</option>
+<option class="bg-[#0E2138]">Harborview</option>
+</select>
+<span class="material-symbols-outlined text-[#9FB2C8] text-base absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<div class="relative hidden sm:block w-64">
+<span class="material-symbols-outlined text-[#9FB2C8] text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="glass-input w-full rounded-xl pl-9 pr-3 py-1.5 text-sm text-[#E8F1F8] placeholder-[#9FB2C8]/70" placeholder="Global search…" type="text"/>
+</div>
+</div>
+<!-- Right: Shift Chip, Notifications, Profile -->
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-[#E8F1F8] tabular-nums">
+<span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>
+<span>On shift · 3h 12m</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-xl hover:bg-white/10 transition-colors text-[#9FB2C8] hover:text-[#E8F1F8]">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8]"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-xs font-semibold text-primary">AT</div>
+<span class="hidden sm:inline text-sm font-medium text-[#E8F1F8]">Dr. Ada Tran · Administrator</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 px-6 py-7 max-w-[1440px] w-full mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-3xl font-headline font-bold text-[#E8F1F8] tracking-tight">Scanners</h1>
+<p class="text-sm text-[#9FB2C8] mt-1 tabular-nums">18 systems · 6 facilities</p>
+</div>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-[#040B14] bg-gradient-to-r from-[#0FB5D8] to-[#2DD4BF] shadow-[0_0_24px_rgba(15,181,216,0.45)] hover:brightness-110 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add scanner</span>
+</button>
+</div>
+<!-- Toolbar & Status Chips -->
+<div class="glass-panel rounded-2xl p-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Search Scanners -->
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined text-[#9FB2C8] text-[18px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="glass-input w-full rounded-xl pl-9 pr-3 py-2 text-sm text-[#E8F1F8] placeholder-[#9FB2C8]/70" id="scannerSearch" placeholder="Search scanners…" type="text"/>
+</div>
+<!-- Modality Filter -->
+<div aria-label="Modality filter" class="inline-flex rounded-xl bg-white/5 border border-white/10 p-1" role="group">
+<button class="modality-btn px-3 py-1 rounded-lg text-xs font-medium bg-primary/20 text-primary border border-primary/30 transition-colors" data-modality="All">All</button>
+<button class="modality-btn px-3 py-1 rounded-lg text-xs font-medium text-[#9FB2C8] hover:text-[#E8F1F8] transition-colors" data-modality="MRI">MRI</button>
+<button class="modality-btn px-3 py-1 rounded-lg text-xs font-medium text-[#9FB2C8] hover:text-[#E8F1F8] transition-colors" data-modality="CT">CT</button>
+<button class="modality-btn px-3 py-1 rounded-lg text-xs font-medium text-[#9FB2C8] hover:text-[#E8F1F8] transition-colors" data-modality="US">US</button>
+</div>
+<!-- Status Filter -->
+<div class="relative">
+<select aria-label="Status filter" class="glass-input rounded-xl pl-3 pr-8 py-2 text-xs font-medium text-[#E8F1F8] appearance-none cursor-pointer" id="statusFilter">
+<option class="bg-[#0E2138]" value="All">Status: All</option>
+<option class="bg-[#0E2138]" value="In use">In use</option>
+<option class="bg-[#0E2138]" value="Available">Available</option>
+<option class="bg-[#0E2138]" value="Offline">Offline</option>
+<option class="bg-[#0E2138]" value="Maintenance">Maintenance</option>
+</select>
+<span class="material-symbols-outlined text-[#9FB2C8] text-base absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Facility Filter -->
+<div class="relative">
+<select aria-label="Facility filter" class="glass-input rounded-xl pl-3 pr-8 py-2 text-xs font-medium text-[#E8F1F8] appearance-none cursor-pointer" id="facilityFilter">
+<option class="bg-[#0E2138]" value="All">Facility: All</option>
+<option class="bg-[#0E2138]" value="Riverside">Riverside</option>
+<option class="bg-[#0E2138]" value="Summit">Summit</option>
+<option class="bg-[#0E2138]" value="Harborview">Harborview</option>
+</select>
+<span class="material-symbols-outlined text-[#9FB2C8] text-base absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Status Count Chips -->
+<div class="flex flex-wrap items-center gap-2 tabular-nums">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#0FB5D8]/10 border border-[#0FB5D8]/25 text-[#E8F1F8]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#0FB5D8] shadow-[0_0_6px_#0FB5D8]"></span>
+              In use 5
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#34D399]/10 border border-[#34D399]/25 text-[#E8F1F8]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_#34D399]"></span>
+              Available 9
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#FB7185]/10 border border-[#FB7185]/25 text-[#E8F1F8]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#FB7185] shadow-[0_0_6px_#FB7185]"></span>
+              Offline 2
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#FBBF24]/10 border border-[#FBBF24]/25 text-[#E8F1F8]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24] shadow-[0_0_6px_#FBBF24]"></span>
+              Maintenance 2
+            </span>
+</div>
+</div>
+<!-- Frosted Glass Data Table -->
+<div class="glass-panel rounded-2xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/10 text-[11px] font-label uppercase tracking-wider text-[#9FB2C8]">
+<th class="py-3.5 px-5 font-semibold">Scanner</th>
+<th class="py-3.5 px-4 font-semibold">Modality</th>
+<th class="py-3.5 px-4 font-semibold">Manufacturer</th>
+<th class="py-3.5 px-4 font-semibold">Facility</th>
+<th class="py-3.5 px-4 font-semibold">KVM endpoint</th>
+<th class="py-3.5 px-4 font-semibold">Connection</th>
+<th class="py-3.5 px-4 font-semibold">Status</th>
+<th class="py-3.5 px-5 font-semibold text-right">Last heartbeat</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/[0.06] text-sm" id="scannerTableBody">
+<!-- Row 1 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Riverside" data-modality="MRI" data-status="In use">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">MRI-1 · Siemens Vida</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">MRI</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">Siemens</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Riverside</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-001</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>online</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">In use</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">just now</td>
+</tr>
+<!-- Row 2 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Riverside" data-modality="MRI" data-status="Available">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">MRI-2 · GE Signa</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">MRI</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">GE</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Riverside</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-002</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>online</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30">Available</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">2m ago</td>
+</tr>
+<!-- Row 3 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Riverside" data-modality="CT" data-status="Offline">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">CT-1 · Canon Aquilion</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#8B5CF6]/20 text-[#C4B5FD] border border-[#8B5CF6]/35">CT</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">Canon</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Riverside</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-003</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#9FB2C8]"><span class="w-2 h-2 rounded-full bg-[#FB7185] shadow-[0_0_8px_#FB7185]"></span>disconnected</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#FB7185]/15 text-[#FB7185] border border-[#FB7185]/30">Offline</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">3h ago</td>
+</tr>
+<!-- Row 4 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Summit" data-modality="MRI" data-status="In use">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">MRI-3 · Philips Ingenia</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">MRI</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">Philips</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Summit</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-004</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>online</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">In use</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">just now</td>
+</tr>
+<!-- Row 5 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Summit" data-modality="CT" data-status="Maintenance">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">CT-2 · Siemens Somatom</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#8B5CF6]/20 text-[#C4B5FD] border border-[#8B5CF6]/35">CT</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">Siemens</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Summit</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-005</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#FBBF24] shadow-[0_0_8px_#FBBF24]"></span>degraded</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#FBBF24]/15 text-[#FBBF24] border border-[#FBBF24]/30">Maintenance</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">12m ago</td>
+</tr>
+<!-- Row 6 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Summit" data-modality="US" data-status="Available">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">US-1 · GE Logiq E10</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#2DD4BF]/15 text-[#2DD4BF] border border-[#2DD4BF]/30">US</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">GE</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Summit</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-006</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>online</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30">Available</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">1m ago</td>
+</tr>
+<!-- Row 7 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Harborview" data-modality="MRI" data-status="In use">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">MRI-4 · Siemens Sola</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">MRI</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">Siemens</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Harborview</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-007</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>online</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#0FB5D8]/15 text-[#0FB5D8] border border-[#0FB5D8]/30">In use</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">just now</td>
+</tr>
+<!-- Row 8 -->
+<tr class="scanner-row hover:bg-white/[0.06] transition-colors" data-facility="Harborview" data-modality="CT" data-status="Available">
+<td class="py-3.5 px-5 font-medium text-[#E8F1F8]">CT-3 · Philips Incisive</td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#8B5CF6]/20 text-[#C4B5FD] border border-[#8B5CF6]/35">CT</span></td>
+<td class="py-3.5 px-4 text-[#9FB2C8]">Philips</td>
+<td class="py-3.5 px-4 text-[#E8F1F8]">Harborview</td>
+<td class="py-3.5 px-4 font-mono text-xs text-[#9FB2C8] tabular-nums">KVM-008</td>
+<td class="py-3.5 px-4"><span class="inline-flex items-center gap-2 text-xs text-[#E8F1F8]"><span class="w-2 h-2 rounded-full bg-[#34D399] shadow-[0_0_8px_#34D399]"></span>online</span></td>
+<td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30">Available</span></td>
+<td class="py-3.5 px-5 text-right text-xs text-[#9FB2C8] tabular-nums">4m ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Pagination -->
+<div class="px-5 py-3.5 border-t border-white/10 flex items-center justify-between text-xs text-[#9FB2C8]">
+<span class="tabular-nums">1–8 of 18</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[#9FB2C8] hover:bg-white/10 hover:text-[#E8F1F8] transition-colors disabled:opacity-40" disabled="">Previous</button>
+<button class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[#E8F1F8] hover:bg-white/10 transition-colors">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('scannerSearch');
+    const statusFilter = document.getElementById('statusFilter');
+    const facilityFilter = document.getElementById('facilityFilter');
+    const modalityBtns = document.querySelectorAll('.modality-btn');
+    const rows = document.querySelectorAll('.scanner-row');
+
+    let activeModality = 'All';
+
+    function filterTable() {
+      const query = searchInput.value.toLowerCase().trim();
+      const status = statusFilter.value;
+      const facility = facilityFilter.value;
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowModality = row.dataset.modality;
+        const rowStatus = row.dataset.status;
+        const rowFacility = row.dataset.facility;
+
+        const matchesQuery = !query || text.includes(query);
+        const matchesModality = activeModality === 'All' || rowModality === activeModality;
+        const matchesStatus = status === 'All' || rowStatus === status;
+        const matchesFacility = facility === 'All' || rowFacility === facility;
+
+        row.style.display = (matchesQuery && matchesModality && matchesStatus && matchesFacility) ? '' : 'none';
+      });
+    }
+
+    modalityBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeModality = btn.dataset.modality;
+        modalityBtns.forEach(b => {
+          b.className = 'modality-btn px-3 py-1 rounded-lg text-xs font-medium text-[#9FB2C8] hover:text-[#E8F1F8] transition-colors';
+        });
+        btn.className = 'modality-btn px-3 py-1 rounded-lg text-xs font-medium bg-primary/20 text-primary border border-primary/30 transition-colors';
+        filterTable();
+      });
+    });
+
+    searchInput.addEventListener('input', filterTable);
+    statusFilter.addEventListener('change', filterTable);
+    facilityFilter.addEventListener('change', filterTable);
+  </script>
+</body></html>

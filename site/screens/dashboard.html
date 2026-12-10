@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — RemoteScan Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #0E2138 0%, #122A45 48%, #16324F 100%);
+      color: #E8F1F8;
+    }
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(4, 11, 20, 0.28);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(4, 11, 20, 0.22);
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(15, 181, 216, 0.28);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.05); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-20px, 22px) scale(0.96); }
+    }
+    .blob-1 { animation: floatSlow 18s ease-in-out infinite; }
+    .blob-2 { animation: floatReverse 22s ease-in-out infinite; }
+    .blob-3 { animation: floatSlow 26s ease-in-out infinite; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(15, 181, 216, 0.35); }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden antialiased selection:bg-primary/30 selection:text-white">
+<!-- Ambient Liquid-Glass Background Layer -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Organic glowing blobs -->
+<div class="blob-1 absolute -top-32 -left-24 w-[34rem] h-[34rem] rounded-full opacity-30 blur-[110px]" style="background: radial-gradient(circle, #0FB5D8 0%, transparent 70%);"></div>
+<div class="blob-2 absolute top-1/3 -right-24 w-[38rem] h-[38rem] rounded-full opacity-25 blur-[120px]" style="background: radial-gradient(circle, #14B8A6 0%, transparent 70%);"></div>
+<div class="blob-3 absolute -bottom-32 left-1/3 w-[32rem] h-[32rem] rounded-full opacity-20 blur-[120px]" style="background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);"></div>
+<!-- Faint luminous current-lines -->
+<svg class="absolute inset-0 w-full h-full opacity-25" fill="none" preserveaspectratio="none" viewbox="0 0 1440 900">
+<path d="M-80 210 C 260 120, 520 340, 860 220 C 1140 120, 1310 260, 1520 180" stroke="url(#stream1)" stroke-width="1.2"></path>
+<path d="M-60 540 C 310 640, 610 410, 940 530 C 1200 620, 1340 480, 1520 550" stroke="url(#stream2)" stroke-width="1"></path>
+<path d="M-40 760 C 280 690, 560 820, 890 730 C 1180 650, 1320 790, 1500 720" stroke="url(#stream1)" stroke-width="0.9"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="stream1" x1="0" x2="1440" y1="0" y2="0">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="35%" stop-color="#0FB5D8" stop-opacity="0.55"></stop>
+<stop offset="70%" stop-color="#34D399" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="stream2" x1="0" x2="1440" y1="0" y2="0">
+<stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+<stop offset="45%" stop-color="#0FB5D8" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#14B8A6" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- App Shell -->
+<div class="relative z-10 flex min-h-screen">
+<!-- LEFT SIDEBAR (SideNavBar) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 px-3 py-4 z-40 fixed left-0 top-0 rounded-none bg-white/[0.045] backdrop-blur-xl border-r border-white/10 shadow-lg shadow-black/20">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2.5 mb-4">
+<div class="w-9 h-9 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center shadow-[0_0_18px_rgba(15,181,216,0.35)]">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="radiology">radiology</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-white tracking-tight leading-tight">Remote Elite</div>
+<div class="text-[11px] text-slate-300/80 tracking-wide truncate">RemoteScan Operations</div>
+</div>
+</div>
+<!-- Navigation Rail -->
+<nav class="flex-1 overflow-y-auto space-y-1 pr-1">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl bg-primary/15 border border-primary/30 text-primary font-semibold border-l-2 border-l-primary pl-3 shadow-[0_0_20px_rgba(15,181,216,0.18)] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="sensors">sensors</span>
+<span class="text-sm">Live Operations</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="desktop_windows">desktop_windows</span>
+<span class="text-sm">KVM Connections</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="apartment">apartment</span>
+<span class="text-sm">Facilities</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="medical_services">medical_services</span>
+<span class="text-sm">Scanners</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+<span class="text-sm">Technologists</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+<span class="text-sm">Time Tracking</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="radiology">radiology</span>
+<span class="text-sm">Scanning Sessions</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assessment">assessment</span>
+<span class="text-sm">Reports</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="manage_accounts">manage_accounts</span>
+<span class="text-sm">User Management</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span class="text-sm">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-xl text-slate-300/85 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Column -->
+<div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+<!-- TOP BAR (TopNavBar) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-white/[0.045] backdrop-blur-xl shadow-lg shadow-black/20">
+<!-- Left: Facility Scope & Search -->
+<div class="flex items-center gap-3 flex-1 max-w-2xl">
+<!-- Facility Scope Dropdown -->
+<button class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-sm text-white hover:bg-white/10 transition-colors duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="apartment">apartment</span>
+<span>All facilities</span>
+<span class="material-symbols-outlined text-[16px] text-slate-300" data-icon="expand_more">expand_more</span>
+</button>
+<!-- Search Field -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-[18px] text-slate-300/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-xl bg-white/[0.06] border border-white/10 text-sm text-white placeholder:text-slate-300/60 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/40 transition-all" placeholder="Search scanners, sessions, people…" type="text"/>
+</div>
+</div>
+<!-- Right: Attendance Chip, Notifications, Profile -->
+<div class="flex items-center gap-3 ml-4">
+<!-- Attendance Chip -->
+<div class="hidden md:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-200 tabular-nums">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
+<span>On shift · 3h 12m</span>
+</div>
+<!-- Notification Bell -->
+<button class="relative p-2 rounded-xl bg-white/[0.06] border border-white/10 text-slate-200 hover:bg-white/10 transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8]"></span>
+</button>
+<!-- Profile -->
+<div class="flex items-center gap-2.5 pl-2">
+<div class="w-9 h-9 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center text-xs font-headline font-bold text-primary">
+              AT
+            </div>
+<div class="hidden xl:block text-left">
+<div class="text-sm font-medium text-white leading-tight">Dr. Ada Tran</div>
+<div class="text-[11px] text-slate-300/75 leading-tight">Administrator</div>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="flex-1 p-6 lg:p-8 space-y-7 max-w-[1600px] w-full mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<h1 class="text-2xl sm:text-3xl font-headline font-bold text-white tracking-tight">Dashboard</h1>
+<p class="text-sm text-slate-300/80 mt-1">Operations overview — updated just now</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-teal-400 text-slate-950 font-semibold text-sm shadow-[0_0_24px_rgba(15,181,216,0.4)] hover:brightness-110 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>New session</span>
+</button>
+</div>
+<!-- KPI Row (2 rows x 4 columns) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- 1. Total Facilities -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">Total Facilities</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="apartment">apartment</span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">6</div>
+<div class="mt-1.5 text-xs text-slate-300/70">Active imaging centers</div>
+</div>
+<!-- 2. Total Scanners -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">Total Scanners</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="medical_services">medical_services</span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">18</div>
+<div class="mt-1.5 text-xs text-slate-300/70">10 MRI · 8 CT systems</div>
+</div>
+<!-- 3. KVM Online -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">KVM Online</span>
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34D399]"></span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">14</div>
+<div class="mt-1.5 text-xs text-emerald-300/90">Low-latency tunnel active</div>
+</div>
+<!-- 4. KVM Offline -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">KVM Offline</span>
+<span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_10px_#FB7185]"></span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">2</div>
+<div class="mt-1.5 text-xs text-rose-300/90">Requires link check</div>
+</div>
+<!-- 5. Active Scanning Sessions -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">Active Scanning Sessions</span>
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary shadow-[0_0_10px_#0FB5D8]"></span>
+</span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">5</div>
+<div class="mt-1.5 text-xs text-primary">Live remote consoles</div>
+</div>
+<!-- 6. Technologists Online -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">Technologists Online</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="group">group</span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">9</div>
+<div class="mt-1.5 text-xs text-slate-300/70">5 in session · 4 available</div>
+</div>
+<!-- 7. Technologists on Break -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">Technologists on Break</span>
+<span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#FBBF24]"></span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">2</div>
+<div class="mt-1.5 text-xs text-amber-300/90">Scheduled meal/rest</div>
+</div>
+<!-- 8. Working Hours Today -->
+<div class="glass-card rounded-2xl p-5 transition-all duration-200">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium uppercase tracking-wider text-slate-300/75">Working Hours Today</span>
+<span class="material-symbols-outlined text-[18px] text-primary/80" data-icon="schedule">schedule</span>
+</div>
+<div class="mt-3 text-3xl font-headline font-bold text-white tabular-nums">62h</div>
+<div class="mt-1.5 text-xs text-slate-300/70">Across all shifts</div>
+</div>
+</section>
+<!-- Middle Row: Live Scanner Status & Technologist Availability -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<!-- Left: Live scanner status (7 cols) -->
+<div class="xl:col-span-7 glass-panel rounded-2xl p-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-lg font-headline font-semibold text-white">Live scanner status</h2>
+<p class="text-xs text-slate-300/75 mt-0.5">Real-time modality &amp; KVM telemetry</p>
+</div>
+<a class="text-xs font-medium text-primary hover:underline" href="#">View all 18</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-300/70">
+<th class="pb-3 font-medium">Scanner</th>
+<th class="pb-3 font-medium">Facility</th>
+<th class="pb-3 font-medium">Modality</th>
+<th class="pb-3 font-medium">Status</th>
+<th class="pb-3 font-medium text-right">KVM Link</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/[0.07] text-sm">
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 font-medium text-white">MRI-01 · Siemens Vida</td>
+<td class="py-3.5 text-slate-300">Northgate Imaging</td>
+<td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-primary/15 border border-primary/25 text-primary text-xs font-medium">MRI</span></td>
+<td class="py-3.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-xs font-medium text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        In use
+                      </span>
+</td>
+<td class="py-3.5 text-right text-emerald-300 text-xs tabular-nums">Online · 14 ms</td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 font-medium text-white">CT-04 · GE Revolution</td>
+<td class="py-3.5 text-slate-300">Bayview Medical</td>
+<td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-slate-200 text-xs font-medium">CT</span></td>
+<td class="py-3.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-300">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Available
+                      </span>
+</td>
+<td class="py-3.5 text-right text-emerald-300 text-xs tabular-nums">Online · 18 ms</td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 font-medium text-white">MRI-03 · Philips Ingenia</td>
+<td class="py-3.5 text-slate-300">Westside Diagnostics</td>
+<td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-primary/15 border border-primary/25 text-primary text-xs font-medium">MRI</span></td>
+<td class="py-3.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-xs font-medium text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        In use
+                      </span>
+</td>
+<td class="py-3.5 text-right text-emerald-300 text-xs tabular-nums">Online · 11 ms</td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 font-medium text-white">CT-02 · Canon Aquilion</td>
+<td class="py-3.5 text-slate-300">Harborview Clinic</td>
+<td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-slate-200 text-xs font-medium">CT</span></td>
+<td class="py-3.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-400/10 border border-rose-400/25 text-xs font-medium text-rose-300">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+                        Offline
+                      </span>
+</td>
+<td class="py-3.5 text-right text-rose-300 text-xs">Disconnected</td>
+</tr>
+<tr class="hover:bg-white/[0.03] transition-colors">
+<td class="py-3.5 font-medium text-white">MRI-05 · Siemens Sola</td>
+<td class="py-3.5 text-slate-300">Central Imaging</td>
+<td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-primary/15 border border-primary/25 text-primary text-xs font-medium">MRI</span></td>
+<td class="py-3.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-xs font-medium text-amber-300">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Maintenance
+                      </span>
+</td>
+<td class="py-3.5 text-right text-amber-300 text-xs tabular-nums">Degraded · 84 ms</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right: Technologist availability (5 cols) -->
+<div class="xl:col-span-5 glass-panel rounded-2xl p-6">
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="text-lg font-headline font-semibold text-white">Technologist availability</h2>
+<p class="text-xs text-slate-300/75 mt-0.5">Active shift roster &amp; session assignment</p>
+</div>
+<a class="text-xs font-medium text-primary hover:underline" href="#">Roster</a>
+</div>
+<div class="space-y-3">
+<!-- Row 1 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-semibold text-primary shrink-0">MK</div>
+<div class="min-w-0">
+<div class="text-sm font-medium text-white truncate">Maya Kapoor</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[11px] px-1.5 py-0.5 rounded bg-primary/15 text-primary font-medium">MRI</span>
+<span class="text-xs text-slate-300/75 tabular-nums">SES-4092</span>
+</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-xs font-medium text-primary shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  In session
+                </span>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-xs font-semibold text-emerald-300 shrink-0">DL</div>
+<div class="min-w-0">
+<div class="text-sm font-medium text-white truncate">Devon Lin</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-medium">CT</span>
+<span class="text-xs text-slate-300/75">Last scan 12m ago</span>
+</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-300 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Available
+                </span>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-semibold text-primary shrink-0">SR</div>
+<div class="min-w-0">
+<div class="text-sm font-medium text-white truncate">Sofia Reyes</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[11px] px-1.5 py-0.5 rounded bg-primary/15 text-primary font-medium">MRI</span>
+<span class="text-xs text-slate-300/75 tabular-nums">SES-4095</span>
+</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/15 border border-primary/30 text-xs font-medium text-primary shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  In session
+                </span>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-xs font-semibold text-amber-300 shrink-0">JO</div>
+<div class="min-w-0">
+<div class="text-sm font-medium text-white truncate">Jordan Okafor</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[11px] px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-medium">CT</span>
+<span class="text-xs text-slate-300/75">Returns in 18m</span>
+</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-xs font-medium text-amber-300 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  On lunch
+                </span>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-full bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-xs font-semibold text-emerald-300 shrink-0">EW</div>
+<div class="min-w-0">
+<div class="text-sm font-medium text-white truncate">Elena Walsh</div>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[11px] px-1.5 py-0.5 rounded bg-primary/15 text-primary font-medium">MRI</span>
+<span class="text-xs text-slate-300/75">Ready for assignment</span>
+</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-300 shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Available
+                </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Row (3-column grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- 1. Recent activity -->
+<div class="glass-panel rounded-2xl p-6">
+<h2 class="text-lg font-headline font-semibold text-white mb-4">Recent activity</h2>
+<div class="space-y-3.5">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="radiology">radiology</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-sm text-white leading-snug">Session <span class="text-primary font-medium tabular-nums">SES-4095</span> started on MRI-03</p>
+<span class="text-xs text-slate-300/65">2m ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-400/15 border border-emerald-400/25 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-emerald-300" data-icon="desktop_windows">desktop_windows</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-sm text-white leading-snug">KVM-008 reconnected at Bayview Medical</p>
+<span class="text-xs text-slate-300/65">9m ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="check_circle">check_circle</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-sm text-white leading-snug">Time correction approved for Devon Lin</p>
+<span class="text-xs text-slate-300/65">17m ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-rose-400/15 border border-rose-400/25 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-rose-300" data-icon="warning">warning</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-sm text-white leading-snug">Scanner CT-02 offline alert triggered</p>
+<span class="text-xs text-slate-300/65">24m ago</span>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-400/15 border border-emerald-400/25 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-emerald-300" data-icon="schedule">schedule</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-sm text-white leading-snug">Elena Walsh clocked in for afternoon shift</p>
+<span class="text-xs text-slate-300/65">41m ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. Daily session summary -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div>
+<h2 class="text-lg font-headline font-semibold text-white mb-1">Daily session summary</h2>
+<p class="text-xs text-slate-300/75 mb-5">Today's remote scan throughput</p>
+<div class="grid grid-cols-3 gap-3">
+<div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="text-xs text-slate-300/75">Completed</div>
+<div class="text-2xl font-headline font-bold text-emerald-300 tabular-nums mt-1">12</div>
+</div>
+<div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="text-xs text-slate-300/75">In progress</div>
+<div class="text-2xl font-headline font-bold text-primary tabular-nums mt-1">5</div>
+</div>
+<div class="p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+<div class="text-xs text-slate-300/75">Cancelled</div>
+<div class="text-2xl font-headline font-bold text-rose-300 tabular-nums mt-1">1</div>
+</div>
+</div>
+</div>
+<!-- Tiny bar sparkline -->
+<div class="mt-6 pt-4 border-t border-white/10">
+<div class="flex items-center justify-between text-xs text-slate-300/75 mb-2.5">
+<span>Hourly volume (08:00 – 16:00)</span>
+<span class="tabular-nums text-white font-medium">18 total</span>
+</div>
+<div class="flex items-end gap-2 h-14">
+<div class="flex-1 rounded-t-md bg-primary/30 h-5"></div>
+<div class="flex-1 rounded-t-md bg-primary/45 h-8"></div>
+<div class="flex-1 rounded-t-md bg-primary/60 h-11"></div>
+<div class="flex-1 rounded-t-md bg-primary/50 h-9"></div>
+<div class="flex-1 rounded-t-md bg-primary/75 h-12"></div>
+<div class="flex-1 rounded-t-md bg-primary h-14 shadow-[0_0_12px_rgba(15,181,216,0.4)]"></div>
+<div class="flex-1 rounded-t-md bg-primary/65 h-10"></div>
+<div class="flex-1 rounded-t-md bg-primary/40 h-7"></div>
+</div>
+</div>
+</div>
+<!-- 3. Connection alerts -->
+<div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-headline font-semibold text-white">Connection alerts</h2>
+<span class="px-2 py-0.5 rounded-full bg-rose-400/15 border border-rose-400/30 text-xs font-medium text-rose-300 tabular-nums">2 active</span>
+</div>
+<div class="space-y-3">
+<!-- Amber Alert -->
+<div class="p-4 rounded-xl bg-amber-400/10 border border-amber-400/25">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#FBBF24]"></span>
+<span class="text-sm font-semibold text-white">KVM-014 degraded</span>
+</div>
+<span class="text-xs text-amber-300 tabular-nums">8m</span>
+</div>
+<p class="text-xs text-slate-200/80 mt-1.5">Packet jitter above threshold at Central Imaging (84 ms).</p>
+</div>
+<!-- Rose Alert -->
+<div class="p-4 rounded-xl bg-rose-400/10 border border-rose-400/25">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]"></span>
+<span class="text-sm font-semibold text-white">Scanner CT-2 disconnected</span>
+</div>
+<span class="text-xs text-rose-300 tabular-nums">24m</span>
+</div>
+<p class="text-xs text-slate-200/80 mt-1.5">Harborview Clinic console unreachable. Failover standby ready.</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors" type="button">
+              Run diagnostics on all links
+            </button>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body></html>

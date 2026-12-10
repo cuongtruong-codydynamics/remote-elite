@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings · Remote Elite — RemoteScan Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #0E2138 0%, #122943 45%, #16324F 100%);
+      color: #E8F1F8;
+      min-height: 100vh;
+    }
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 16px 40px -12px rgba(0, 0, 0, 0.35);
+    }
+    .glass-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E8F1F8;
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: #0FB5D8;
+      box-shadow: 0 0 0 3px rgba(15, 181, 216, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .glass-input option {
+      background: #10243A;
+      color: #E8F1F8;
+    }
+    @keyframes driftSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.06); }
+    }
+    @keyframes driftReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 22px) scale(1.04); }
+    }
+    .blob-1 { animation: driftSlow 18s ease-in-out infinite; }
+    .blob-2 { animation: driftReverse 22s ease-in-out infinite; }
+    .blob-3 { animation: driftSlow 26s ease-in-out infinite; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+  </style>
+</head>
+<body class="antialiased selection:bg-primary/30 selection:text-white overflow-x-hidden">
+<!-- Ambient Liquid Glass Background Layer -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Organic Liquid Blobs -->
+<div class="blob-1 absolute -top-32 -left-24 w-[560px] h-[560px] rounded-full bg-primary/20 blur-[130px]"></div>
+<div class="blob-2 absolute top-1/3 -right-32 w-[620px] h-[620px] rounded-full bg-teal-400/15 blur-[140px]"></div>
+<div class="blob-3 absolute -bottom-40 left-1/3 w-[540px] h-[540px] rounded-full bg-violet-500/15 blur-[140px]"></div>
+<!-- Faint Luminous Current-Lines -->
+<svg class="absolute inset-0 w-full h-full opacity-25" preserveaspectratio="none" viewbox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="current1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="current2" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M-100,220 C280,140 520,340 880,240 C1180,160 1320,280 1560,210" fill="none" stroke="url(#current1)" stroke-width="1.2"></path>
+<path d="M-100,520 C340,600 620,420 960,510 C1240,585 1380,460 1560,520" fill="none" stroke="url(#current2)" stroke-width="1"></path>
+<path d="M-100,760 C260,700 580,820 920,740 C1200,680 1380,780 1560,730" fill="none" stroke="url(#current1)" stroke-width="0.9"></path>
+</svg>
+</div>
+<!-- App Shell -->
+<div class="relative z-10 flex min-h-screen">
+<!-- Left Glass Sidebar (SideNavBar) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 px-3 py-4 z-40 fixed left-0 top-0 rounded-none bg-white/[0.04] backdrop-blur-xl border-r border-white/10 shadow-lg shadow-black/20">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-3 py-2 mb-4">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-teal-400 flex items-center justify-center shadow-lg shadow-primary/25 shrink-0">
+<span class="material-symbols-outlined text-slate-950 text-xl" style="font-variation-settings: 'FILL' 1;">radiology</span>
+</div>
+<div class="min-w-0">
+<div class="text-lg font-headline font-bold text-white tracking-tight leading-tight truncate">Remote Elite</div>
+<div class="text-[11px] text-slate-400 truncate">RemoteScan Operations</div>
+</div>
+</div>
+<!-- Navigation Items (12 Tabs) -->
+<nav class="flex-1 overflow-y-auto space-y-0.5 pr-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">sensors</span>
+<span>Live Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">desktop_windows</span>
+<span>KVM Connections</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">apartment</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">medical_services</span>
+<span>Scanners</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">group</span>
+<span>Technologists</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">schedule</span>
+<span>Time Tracking</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">radiology</span>
+<span>Scanning Sessions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">manage_accounts</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]">history</span>
+<span>Audit Logs</span>
+</a>
+<!-- Active Tab: Settings -->
+<a class="flex items-center gap-3 py-2 rounded-lg text-sm text-primary dark:text-primary font-semibold border-l-2 border-primary pl-3 bg-primary/10 shadow-[0_0_20px_rgba(15,181,216,0.18)] transition-colors duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-[19px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Bottom System Status -->
+<div class="mt-4 pt-3 border-t border-white/10 px-3">
+<div class="flex items-center justify-between text-xs text-slate-400">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]"></span>
+            KVM Mesh Online
+          </span>
+<span class="tabular-nums text-[11px] text-slate-500">v4.12</span>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 lg:pl-64 flex flex-col min-h-screen w-full">
+<!-- Top Glass Bar (TopNavBar) -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-6 py-3 bg-white/[0.04] backdrop-blur-xl shadow-lg shadow-black/20">
+<!-- Left: Search Bar & Facility Selector -->
+<div class="flex items-center gap-3 flex-1 max-w-xl">
+<div class="relative flex-1 max-w-xs">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="glass-input w-full pl-9 pr-3 py-1.5 rounded-xl text-sm placeholder:text-slate-400" placeholder="Search settings, facilities, users..." type="text"/>
+</div>
+<button class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">apartment</span>
+<span>All facilities</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span>
+</button>
+</div>
+<!-- Right: Shift Status, Notifications, Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-300 tabular-nums">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34D399]"></span>
+<span>On shift · 3h 12m</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-xl bg-white/[0.05] border border-white/10 text-slate-300 hover:bg-white/10 hover:text-white transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8]"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary/40 to-violet-500/40 border border-white/20 flex items-center justify-center text-xs font-semibold text-white">
+              AT
+            </div>
+<div class="hidden sm:block text-left">
+<div class="text-xs font-medium text-white leading-tight">Dr. Ada Tran · Administrator</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-6 lg:px-10 py-8 max-w-6xl w-full mx-auto">
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="text-3xl font-headline font-bold text-white tracking-tight">Settings</h1>
+<p class="text-sm text-slate-400 mt-1">Organization configuration · admin only</p>
+</div>
+<!-- Two-Column Settings Layout -->
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<!-- Left Thin Settings-Nav Rail -->
+<aside class="w-full md:w-52 shrink-0 md:sticky md:top-24">
+<nav class="glass-panel rounded-2xl p-2 space-y-1" id="settings-rail">
+<a class="settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium bg-primary/15 text-primary border border-primary/25 shadow-[0_0_16px_rgba(15,181,216,0.15)] transition-all" data-section="general" href="#general">
+<span>General</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+</a>
+<a class="settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all" data-section="security" href="#security">
+<span>Security</span>
+</a>
+<a class="settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all" data-section="sessions" href="#sessions">
+<span>Sessions</span>
+</a>
+<a class="settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all" data-section="notifications" href="#notifications">
+<span>Notifications</span>
+</a>
+<a class="settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all" data-section="integrations" href="#integrations">
+<span>Integrations</span>
+</a>
+<a class="settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all" data-section="audit-retention" href="#audit-retention">
+<span>Audit retention</span>
+</a>
+</nav>
+</aside>
+<!-- Right Main Column: 6 Stacked Frosted Glass Cards -->
+<div class="flex-1 w-full space-y-6">
+<!-- 1) General Card -->
+<section class="glass-panel rounded-2xl p-6 scroll-mt-24" id="general">
+<div class="mb-5">
+<h2 class="text-lg font-headline font-semibold text-white">General</h2>
+<p class="text-xs text-slate-400 mt-0.5">Core organization identity and regional defaults</p>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="org-name">Organization name</label>
+<div class="sm:col-span-2">
+<input class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" id="org-name" type="text" value="Remote Elite Operations"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="timezone">Time zone</label>
+<div class="sm:col-span-2">
+<select class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" id="timezone">
+<option selected="">(UTC-08:00) Pacific Time</option>
+<option>(UTC-07:00) Mountain Time</option>
+<option>(UTC-06:00) Central Time</option>
+<option>(UTC-05:00) Eastern Time</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="week-start">Week starts on</label>
+<div class="sm:col-span-2">
+<select class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" id="week-start">
+<option selected="">Monday</option>
+<option>Sunday</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- 2) Security Card -->
+<section class="glass-panel rounded-2xl p-6 scroll-mt-24" id="security">
+<div class="mb-5">
+<h2 class="text-lg font-headline font-semibold text-white">Security</h2>
+<p class="text-xs text-slate-400 mt-0.5">Authentication, identity provider, and access controls</p>
+</div>
+<div class="divide-y divide-white/10">
+<!-- MFA enforcement -->
+<div class="py-3.5 first:pt-0 flex items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">MFA enforcement</div>
+<div class="text-xs text-slate-400">Require hardware key or authenticator app for all staff</div>
+</div>
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 shadow-[0_0_12px_rgba(15,181,216,0.4)]" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<!-- SSO provider -->
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">SSO provider</div>
+<div class="text-xs text-slate-400">Microsoft Entra External ID</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-300">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Configured
+                  </span>
+</div>
+<!-- Password policy -->
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">Password policy</div>
+<div class="text-xs text-slate-400">Minimum 12 chars · complexity</div>
+</div>
+<a class="text-xs font-medium text-primary hover:text-cyan-300 transition-colors" href="#">Edit</a>
+</div>
+<!-- Session idle timeout -->
+<div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="idle-timeout">Session idle timeout</label>
+<div class="sm:col-span-2">
+<input class="glass-input w-full px-3.5 py-2 rounded-xl text-sm tabular-nums" id="idle-timeout" type="text" value="15 minutes"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 3) Sessions Card -->
+<section class="glass-panel rounded-2xl p-6 scroll-mt-24" id="sessions">
+<div class="mb-5">
+<h2 class="text-lg font-headline font-semibold text-white">Sessions</h2>
+<p class="text-xs text-slate-400 mt-0.5">RemoteScan console concurrency and handoff rules</p>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="max-sessions">Max concurrent sessions per technologist</label>
+<div class="sm:col-span-2">
+<input class="glass-input w-full px-3.5 py-2 rounded-xl text-sm tabular-nums" id="max-sessions" type="text" value="1"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="auto-end">Auto-end after inactivity</label>
+<div class="sm:col-span-2">
+<input class="glass-input w-full px-3.5 py-2 rounded-xl text-sm tabular-nums" id="auto-end" type="text" value="20 minutes"/>
+</div>
+</div>
+<div class="pt-2 divide-y divide-white/10">
+<!-- Require supervisor approval -->
+<div class="py-3.5 flex items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">Require supervisor approval for reassignment</div>
+<div class="text-xs text-slate-400">Hold active scanner handoffs until lead technologist signs off</div>
+</div>
+<button aria-checked="false" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-white/15 transition-colors duration-200" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<!-- Allow screen preview -->
+<div class="pt-3.5 flex items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">Allow screen preview where vendor supports</div>
+<div class="text-xs text-slate-400">Stream low-latency console thumbnails in Live Operations</div>
+</div>
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 shadow-[0_0_12px_rgba(15,181,216,0.4)]" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4) Notifications Card -->
+<section class="glass-panel rounded-2xl p-6 scroll-mt-24" id="notifications">
+<div class="mb-5">
+<h2 class="text-lg font-headline font-semibold text-white">Notifications</h2>
+<p class="text-xs text-slate-400 mt-0.5">Operational alerts and digest delivery</p>
+</div>
+<div class="divide-y divide-white/10">
+<div class="py-3 first:pt-0 flex items-center justify-between gap-4">
+<span class="text-sm font-medium text-white">KVM link degraded</span>
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 shadow-[0_0_12px_rgba(15,181,216,0.4)]" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<span class="text-sm font-medium text-white">Session requested</span>
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 shadow-[0_0_12px_rgba(15,181,216,0.4)]" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<span class="text-sm font-medium text-white">MFA failures</span>
+<button aria-checked="true" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary transition-colors duration-200 shadow-[0_0_12px_rgba(15,181,216,0.4)]" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<div class="py-3 flex items-center justify-between gap-4">
+<span class="text-sm font-medium text-white">Weekly utilization digest</span>
+<button aria-checked="false" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-white/15 transition-colors duration-200" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="alert-email">Email for alerts</label>
+<div class="sm:col-span-2">
+<input class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" id="alert-email" type="email" value="ops@remoteelite.com"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 5) Integrations Card -->
+<section class="glass-panel rounded-2xl p-6 scroll-mt-24" id="integrations">
+<div class="mb-5">
+<h2 class="text-lg font-headline font-semibold text-white">Integrations</h2>
+<p class="text-xs text-slate-400 mt-0.5">Hardware KVM bridges, directory sync, and event webhooks</p>
+</div>
+<div class="divide-y divide-white/10">
+<!-- KVM Provider -->
+<div class="py-3.5 first:pt-0 flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">KVM Provider</div>
+<div class="text-xs text-slate-400">Mock provider</div>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/25 text-xs font-medium text-amber-300">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                      Development
+                    </span>
+<button class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors" type="button">
+                      Configure
+                    </button>
+</div>
+</div>
+<!-- Directory sync -->
+<div class="py-3.5 flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">Directory sync</div>
+<div class="text-xs text-slate-400">Microsoft Entra ID</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-xs font-medium text-emerald-300">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Connected
+                  </span>
+</div>
+<!-- Webhooks -->
+<div class="pt-3.5 flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="text-sm font-medium text-white">Webhooks</div>
+<div class="text-xs text-slate-400">2 endpoints</div>
+</div>
+<button class="px-3 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors" type="button">
+                    Manage
+                  </button>
+</div>
+</div>
+</section>
+<!-- 6) Audit retention Card -->
+<section class="glass-panel rounded-2xl p-6 scroll-mt-24" id="audit-retention">
+<div class="mb-5">
+<h2 class="text-lg font-headline font-semibold text-white">Audit retention</h2>
+<p class="text-xs text-slate-400 mt-0.5">Compliance logging and immutable event storage</p>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 items-center">
+<label class="text-sm text-slate-300 font-medium" for="retention-period">Retention period</label>
+<div class="sm:col-span-2">
+<select class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" id="retention-period">
+<option selected="">90 days</option>
+<option>180 days</option>
+<option>1 year</option>
+<option>7 years</option>
+</select>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-4 border-t border-white/10">
+<div>
+<div class="text-sm font-medium text-white">Legal hold</div>
+<div class="text-xs text-slate-400">Suspend automated log purging across all facilities</div>
+</div>
+<button aria-checked="false" class="toggle-btn relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-white/15 transition-colors duration-200" role="switch" type="button">
+<span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 mt-0.5 ml-0.5"></span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Right Action Bar -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 pb-10">
+<span class="text-xs text-slate-400">Last updated 2d ago by Dr. Ada Tran</span>
+<div class="flex items-center gap-3 self-end sm:self-auto">
+<button class="px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-sm font-medium text-slate-200 hover:bg-white/10 transition-colors active:scale-95" type="button">
+                  Discard
+                </button>
+<button class="px-5 py-2 rounded-xl bg-gradient-to-r from-primary to-teal-400 text-slate-950 text-sm font-semibold shadow-[0_0_24px_rgba(15,181,216,0.4)] hover:brightness-110 transition-all active:scale-95" id="save-btn" type="button">
+                  Save changes
+                </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    // Interactive toggle switches
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.getAttribute('aria-checked') === 'true';
+        const next = !isChecked;
+        btn.setAttribute('aria-checked', String(next));
+        const knob = btn.querySelector('span');
+        if (next) {
+          btn.classList.remove('bg-white/15');
+          btn.classList.add('bg-primary', 'shadow-[0_0_12px_rgba(15,181,216,0.4)]');
+          knob.classList.remove('translate-x-0');
+          knob.classList.add('translate-x-5');
+        } else {
+          btn.classList.add('bg-white/15');
+          btn.classList.remove('bg-primary', 'shadow-[0_0_12px_rgba(15,181,216,0.4)]');
+          knob.classList.add('translate-x-0');
+          knob.classList.remove('translate-x-5');
+        }
+      });
+    });
+
+    // Smooth scroll & active state for settings-nav rail
+    const navLinks = document.querySelectorAll('.settings-nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        navLinks.forEach(l => {
+          l.className = 'settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all';
+          const dot = l.querySelector('span.rounded-full');
+          if (dot) dot.remove();
+        });
+        link.className = 'settings-nav-link flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium bg-primary/15 text-primary border border-primary/25 shadow-[0_0_16px_rgba(15,181,216,0.15)] transition-all';
+        const dot = document.createElement('span');
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-primary';
+        link.appendChild(dot);
+      });
+    });
+
+    // Save button feedback
+    const saveBtn = document.getElementById('save-btn');
+    saveBtn.addEventListener('click', () => {
+      const originalText = saveBtn.textContent;
+      saveBtn.textContent = 'Saved';
+      setTimeout(() => {
+        saveBtn.textContent = originalText;
+      }, 1500);
+    });
+  </script>
+</body></html>

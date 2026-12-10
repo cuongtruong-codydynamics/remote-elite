@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RemoteScan Operations — Screen Index</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: Inter, sans-serif; background: linear-gradient(160deg,#0E2138,#16324F); }
+  h1, h2, .sg { font-family: "Space Grotesk", sans-serif; }
+  .glass { background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(20px); box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 14px 40px -10px rgba(0,0,0,.5); }
+</style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased relative">
+<div class="pointer-events-none fixed inset-0 -z-10" aria-hidden>
+  <div class="absolute -top-40 -left-32 h-[34rem] w-[34rem] rounded-full bg-cyan-500/25 blur-[120px]"></div>
+  <div class="absolute top-10 right-0 h-[28rem] w-[28rem] rounded-full bg-teal-400/15 blur-[120px]"></div>
+  <div class="absolute bottom-0 left-1/3 h-[26rem] w-[26rem] rounded-full bg-violet-500/15 blur-[130px]"></div>
+</div>
+<main class="mx-auto max-w-5xl px-6 py-16">
+  <p class="text-cyan-300/80 text-sm sg tracking-wide">Remote Elite · RemoteScan Operations</p>
+  <h1 class="mt-2 text-4xl font-semibold">Design Screens</h1>
+  <p class="mt-3 text-slate-300/80 max-w-xl">14 console screens in the "Liquid — Dark" design system. Static Stitch exports — for reference and review.</p>
+  <a href="../" class="mt-4 inline-block text-cyan-300 hover:text-cyan-200 text-sm">← Back to landing demo</a>
+  <ul id="grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></ul>
+</main>
+<script>
+const screens = [
+  ["login","Login"],["dashboard","Dashboard"],["live-ops","Live Operations"],
+  ["kvm-grid","KVM Connections"],["session-detail","Session Detail"],
+  ["facilities","Facilities"],["scanners","Scanners"],["technologists","Technologists"],
+  ["sessions","Scanning Sessions"],["time-tracking","Time Tracking"],
+  ["reports","Reports"],["users","User Management"],["audit-logs","Audit Logs"],
+  ["settings","Settings"]
+];
+document.getElementById('grid').innerHTML = screens.map(([slug,name]) =>
+  `<li><a href="${slug}.html" class="glass block rounded-2xl px-5 py-4 hover:bg-white/[0.09] transition-colors">
+    <span class="sg font-medium">${name}</span>
+    <span class="block mt-1 text-xs text-slate-400">${slug}.html</span>
+  </a></li>`).join('');
+</script>
+</body>
+</html>
