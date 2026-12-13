@@ -125,6 +125,12 @@
       "title": "Settings · Remote Elite — RemoteScan Operations",
       "htmlFile": "html/settings.html",
       "pngFile": "settings.png"
+    },
+    "command-center": {
+      "screenId": "e37b09bb059b4d408ef4ebf77a956d0a",
+      "title": "Remote Elite — Command Center",
+      "htmlFile": "html/command-center.html",
+      "pngFile": "command-center.png"
     }
   }
 }

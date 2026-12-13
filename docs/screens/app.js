@@ -8,6 +8,7 @@
   var PAGE_BY_LABEL = {
     "Dashboard": "dashboard.html",
     "Live Operations": "live-ops.html",
+    "Command Center": "command-center.html",
     "KVM Connections": "kvm-grid.html",
     "Facilities": "facilities.html",
     "Scanners": "scanners.html",
@@ -93,7 +94,7 @@
     ["New session", "session-detail.html"],
     ["View", "session-detail.html"],
     ["Assign", "sessions.html"],
-    ["NOC view", "__fullscreen"]
+    ["NOC view", "command-center.html"]
   ];
 
   function actionFor(text) {

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Remote Elite — Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#0FB5D8",
+            "background-light": "#f6f8f8",
+            "background-dark": "#101f22",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(155deg, #0E2138 0%, #112842 48%, #16324F 100%);
+      color: #E8F1F8;
+    }
+    .font-headline {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 12px 32px -8px rgba(4, 11, 20, 0.45);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-rail {
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .glass-topbar {
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 24px -6px rgba(4, 11, 20, 0.35);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.06); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 22px) scale(0.96); }
+    }
+    .blob-1 { animation: floatSlow 18s ease-in-out infinite; }
+    .blob-2 { animation: floatReverse 22s ease-in-out infinite; }
+    .blob-3 { animation: floatSlow 26s ease-in-out infinite; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen overflow-hidden select-none relative">
+<!-- Ambient Liquid Glass Background Layer -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+<div class="blob-1 absolute -top-28 -left-20 w-[520px] h-[520px] rounded-full bg-primary/20 blur-[130px]"></div>
+<div class="blob-2 absolute top-1/3 right-1/4 w-[460px] h-[460px] rounded-full bg-teal-400/15 blur-[140px]"></div>
+<div class="blob-3 absolute -bottom-32 right-12 w-[500px] h-[500px] rounded-full bg-violet-400/15 blur-[140px]"></div>
+<!-- Faint luminous current-lines -->
+<svg class="absolute inset-0 w-full h-full opacity-25" preserveaspectratio="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M-40,180 C240,120 480,260 820,170 C1120,90 1320,210 1600,150" fill="none" stroke="url(#stream1)" stroke-width="1.2"></path>
+<path d="M-20,520 C310,450 560,600 940,510 C1220,440 1420,560 1640,490" fill="none" stroke="url(#stream2)" stroke-width="1"></path>
+<defs>
+<lineargradient id="stream1" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.7"></stop>
+<stop offset="100%" stop-color="#34D399" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="stream2" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#A78BFA" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#0FB5D8" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#0FB5D8" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+<!-- App Shell -->
+<div class="relative z-10 flex h-screen w-screen overflow-hidden">
+<!-- LEFT SIDEBAR (SideNavBar) -->
+<aside class="glass-rail flex flex-col h-screen w-60 shrink-0 px-3 py-3.5 z-40">
+<!-- Brand Header -->
+<div class="flex items-center gap-2.5 px-2 pb-3.5 mb-2 border-b border-white/10">
+<div class="w-8 h-8 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center shadow-[0_0_16px_rgba(15,181,216,0.35)]">
+<span class="material-symbols-outlined text-primary text-[19px]" data-icon="radiology">radiology</span>
+</div>
+<div class="leading-tight">
+<div class="text-base font-headline font-bold text-slate-100 tracking-tight">Remote Elite</div>
+<div class="text-[10px] text-slate-400 tracking-wide">RemoteScan Operations</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex-1 flex flex-col justify-between overflow-hidden py-0.5">
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="sensors">sensors</span>
+<span>Live Operations</span>
+</a>
+<!-- ACTIVE: Command Center -->
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-primary font-semibold border-l-2 border-primary bg-primary/15 shadow-[0_0_18px_rgba(15,181,216,0.22)] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[17px] text-primary" data-icon="radar" style="font-variation-settings: 'FILL' 1;">radar</span>
+<span>Command Center</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="desktop_windows">desktop_windows</span>
+<span>KVM Connections</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="apartment">apartment</span>
+<span>Facilities</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="medical_services">medical_services</span>
+<span>Scanners</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="group">group</span>
+<span>Technologists</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="schedule">schedule</span>
+<span>Time Tracking</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="radiology">radiology</span>
+<span>Scanning Sessions</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="assessment">assessment</span>
+<span>Reports</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="manage_accounts">manage_accounts</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="history">history</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300/80 hover:bg-white/10 hover:text-white transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[17px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<!-- Subtle Bottom Node Status -->
+<div class="mt-2 pt-2.5 border-t border-white/10 px-2 flex items-center justify-between text-[11px] text-slate-400">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-400 shadow-[0_0_8px_#34D399]"></span>
+            NOC Mesh v4.2
+          </span>
+<span class="tabular-nums text-slate-500">12ms</span>
+</div>
+</nav>
+</aside>
+<!-- MAIN CONTENT COLUMN -->
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TOP BAR (TopNavBar) -->
+<header class="glass-topbar flex justify-between items-center w-full px-5 py-2.5 z-30 shrink-0">
+<!-- Left: Search + Facility Filter -->
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-[17px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" data-icon="search">search</span>
+<input class="w-64 pl-9 pr-3 py-1.5 text-xs rounded-xl bg-white/5 border border-white/10 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/40 transition" placeholder="Search scanner, session, tech..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-[15px] text-primary" data-icon="apartment">apartment</span>
+<span>All facilities</span>
+<span class="material-symbols-outlined text-[15px] text-slate-400" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+<!-- Right: Shift Chip, Notification Bell, Profile -->
+<div class="flex items-center gap-3.5">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-xs text-slate-100 shadow-[0_0_14px_rgba(15,181,216,0.2)]">
+<span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse shadow-[0_0_8px_#34D399]"></span>
+<span class="tabular-nums font-medium">On shift · 3h 12m</span>
+</div>
+<button class="relative p-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 transition">
+<span class="material-symbols-outlined text-[18px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
+<div class="w-7 h-7 rounded-full bg-primary/25 border border-primary/40 flex items-center justify-center text-[11px] font-headline font-bold text-primary">
+              AT
+            </div>
+<span class="text-xs font-medium text-slate-200">Dr. Ada Tran · Administrator</span>
+</div>
+</div>
+</header>
+<!-- MISSION CONTROL CANVAS -->
+<main class="flex-1 flex flex-col gap-3 px-5 py-3 overflow-hidden">
+<!-- 1) TOP STATUS STRIP: 7 big glass stat tiles -->
+<section class="grid grid-cols-7 gap-3 shrink-0">
+<!-- Scanners in use -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Scanners in use</span>
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_#0FB5D8]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-primary leading-none">5</span>
+<svg class="w-12 h-5" viewbox="0 0 48 20">
+<polyline fill="none" points="2,14 10,12 18,15 26,8 34,10 46,4" stroke="#0FB5D8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></polyline>
+</svg>
+</div>
+</div>
+<!-- Available -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Available</span>
+<span class="w-2 h-2 rounded-full bg-teal-400 shadow-[0_0_10px_#34D399]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-slate-100 leading-none">9</span>
+<span class="text-[10px] text-teal-300/80 font-medium">Ready</span>
+</div>
+</div>
+<!-- Offline -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Offline</span>
+<span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_10px_#FB7185]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-slate-100 leading-none">2</span>
+<span class="text-[10px] text-rose-300/80 font-medium">KVM link</span>
+</div>
+</div>
+<!-- Maintenance -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Maintenance</span>
+<span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#FBBF24]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-slate-100 leading-none">2</span>
+<span class="text-[10px] text-amber-300/80 font-medium">Scheduled</span>
+</div>
+</div>
+<!-- Active sessions -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Active sessions</span>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_#0FB5D8]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-slate-100 leading-none">5</span>
+<svg class="w-12 h-5" viewbox="0 0 48 20">
+<polyline fill="none" points="2,16 12,13 22,11 32,7 46,5" stroke="#34D399" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></polyline>
+</svg>
+</div>
+</div>
+<!-- Requests waiting -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between border-amber-400/30 shadow-[0_0_20px_rgba(251,191,36,0.12)]">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-amber-200/90 font-medium">Requests waiting</span>
+<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_#FBBF24]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-amber-300 leading-none">3</span>
+<span class="text-[10px] text-amber-300/90 font-medium">&gt;10m SLA</span>
+</div>
+</div>
+<!-- Techs online -->
+<div class="glass-panel rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Techs online</span>
+<span class="w-2 h-2 rounded-full bg-teal-400 shadow-[0_0_10px_#34D399]"></span>
+</div>
+<div class="flex items-end justify-between mt-1">
+<span class="font-headline text-3xl font-bold tabular-nums text-slate-100 leading-none">8</span>
+<span class="text-[11px] text-slate-400 tabular-nums">on break 2</span>
+</div>
+</div>
+</section>
+<!-- 2) MAIN GRID (3 Columns) -->
+<section class="flex-1 grid grid-cols-12 gap-3 min-h-0">
+<!-- LEFT COLUMN: Request queue -->
+<div class="col-span-3 glass-panel rounded-2xl p-3.5 flex flex-col min-h-0">
+<div class="flex items-center justify-between mb-2.5 shrink-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-amber-400 shadow-[0_0_8px_#FBBF24]"></span>
+<h2 class="font-headline text-sm font-semibold text-slate-100 tracking-tight">Request queue</h2>
+</div>
+<span class="text-[10px] uppercase tracking-wider text-slate-400">Oldest first</span>
+</div>
+<div class="flex-1 flex flex-col justify-between gap-2 min-h-0">
+<!-- Item 1: Amber warning highlight -->
+<div class="glass-card rounded-xl p-2.5 border-l-2 border-amber-400 bg-amber-400/10 shadow-[0_0_16px_rgba(251,191,36,0.12)]">
+<div class="flex items-center justify-between text-xs font-semibold text-amber-200">
+<span class="tabular-nums">SES-2415</span>
+<span class="px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 text-[10px] tabular-nums">waiting 12m</span>
+</div>
+<div class="text-xs text-slate-200 mt-1">CT-3 Harborview</div>
+<div class="flex items-center justify-between mt-1.5 text-[11px] text-slate-400">
+<span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">MRI→CT</span>
+<span class="text-amber-300 font-medium">Unassigned</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-card rounded-xl p-2.5">
+<div class="flex items-center justify-between text-xs font-semibold text-slate-100">
+<span class="tabular-nums">SES-2418</span>
+<span class="px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] tabular-nums">waiting 6m</span>
+</div>
+<div class="text-xs text-slate-300 mt-1">MRI-2 Riverside</div>
+<div class="flex items-center justify-between mt-1.5 text-[11px] text-slate-400">
+<span>Routine</span>
+<span class="text-primary">Queued</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="glass-card rounded-xl p-2.5">
+<div class="flex items-center justify-between text-xs font-semibold text-slate-100">
+<span class="tabular-nums">SES-2419</span>
+<span class="px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] tabular-nums">waiting 2m</span>
+</div>
+<div class="text-xs text-slate-300 mt-1">US-1 Summit</div>
+<div class="flex items-center justify-between mt-1.5 text-[11px] text-slate-400">
+<span>Routine</span>
+<span class="text-primary">Queued</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="glass-card rounded-xl p-2.5">
+<div class="flex items-center justify-between text-xs font-semibold text-slate-100">
+<span class="tabular-nums">SES-2421</span>
+<span class="px-1.5 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] tabular-nums">waiting 1m</span>
+</div>
+<div class="text-xs text-slate-300 mt-1">CT-1 Riverside</div>
+<div class="flex items-center justify-between mt-1.5 text-[11px] text-slate-400">
+<span>Stat</span>
+<span class="text-primary">Queued</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CENTER COLUMN (Widest): Scanner fleet — all facilities -->
+<div class="col-span-6 glass-panel rounded-2xl p-3.5 flex flex-col min-h-0">
+<div class="flex items-center justify-between mb-2 shrink-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-primary shadow-[0_0_8px_#0FB5D8]"></span>
+<h2 class="font-headline text-sm font-semibold text-slate-100 tracking-tight">Scanner fleet — all facilities</h2>
+</div>
+<div class="flex items-center gap-3 text-[10px] text-slate-400">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>Online</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Degraded</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Offline</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col justify-between gap-2 min-h-0">
+<!-- Facility 1: Riverside General -->
+<div>
+<div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Riverside General · Portland OR</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Active -->
+<div class="glass-card rounded-xl p-2.5 border-l-2 border-primary shadow-[0_0_16px_rgba(15,181,216,0.14)]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">MRI-1</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-medium">MRI</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>June Park</span>
+<span class="tabular-nums text-primary font-medium">42m</span>
+</div>
+</div>
+<!-- Idle -->
+<div class="glass-card rounded-xl p-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">MRI-2</span>
+<span class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300 text-[10px] font-medium">MRI</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>—</span>
+<span class="text-slate-400">IDLE</span>
+</div>
+</div>
+<!-- Maintenance -->
+<div class="glass-card rounded-xl p-2.5 border-amber-400/35 bg-amber-400/5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">CT-2</span>
+<span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-medium">CT</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>—</span>
+<span class="text-amber-300">MAINT</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Facility 2: Summit Imaging -->
+<div>
+<div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Summit Imaging · Boise ID</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Active -->
+<div class="glass-card rounded-xl p-2.5 border-l-2 border-primary shadow-[0_0_16px_rgba(15,181,216,0.14)]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">MRI-3</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-medium">MRI</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>Owen Brooks</span>
+<span class="tabular-nums text-primary font-medium">18m</span>
+</div>
+</div>
+<!-- Idle -->
+<div class="glass-card rounded-xl p-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">US-1</span>
+<span class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300 text-[10px] font-medium">US</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>—</span>
+<span class="text-slate-400">IDLE</span>
+</div>
+</div>
+<!-- Active -->
+<div class="glass-card rounded-xl p-2.5 border-l-2 border-primary shadow-[0_0_16px_rgba(15,181,216,0.14)]">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">CT-1</span>
+<span class="px-1.5 py-0.5 rounded bg-primary/20 text-primary text-[10px] font-medium">CT</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>N. Patel</span>
+<span class="tabular-nums text-primary font-medium">27m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Facility 3: Harborview Medical -->
+<div>
+<div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Harborview Medical · Tacoma WA</div>
+<div class="grid grid-cols-3 gap-2">
+<!-- Degraded -->
+<div class="glass-card rounded-xl p-2.5 border-amber-400/40 bg-amber-400/5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">CT-3</span>
+<span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-medium">CT</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>—</span>
+<span class="text-amber-300">DEGRADED</span>
+</div>
+</div>
+<!-- Offline -->
+<div class="glass-card rounded-xl p-2.5 border-rose-400/40 bg-rose-400/5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">MRI-4</span>
+<span class="px-1.5 py-0.5 rounded bg-rose-400/20 text-rose-300 text-[10px] font-medium">MRI</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>—</span>
+<span class="text-rose-300">OFFLINE</span>
+</div>
+</div>
+<!-- Idle -->
+<div class="glass-card rounded-xl p-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-100">XR-2</span>
+<span class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300 text-[10px] font-medium">XR</span>
+</div>
+<div class="flex items-center justify-between mt-2 text-[11px]">
+<span class="flex items-center gap-1.5 text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>—</span>
+<span class="text-slate-400">IDLE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Stacked Alerts + Technologists -->
+<div class="col-span-3 flex flex-col gap-3 min-h-0">
+<!-- Top: Alerts live incident feed -->
+<div class="glass-panel rounded-2xl p-3.5 flex flex-col flex-1 min-h-0">
+<div class="flex items-center justify-between mb-2 shrink-0">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]"></span>
+<h2 class="font-headline text-sm font-semibold text-slate-100 tracking-tight">Alerts</h2>
+</div>
+<span class="text-[10px] uppercase tracking-wider text-slate-400">Live feed</span>
+</div>
+<div class="flex-1 flex flex-col justify-between text-[11px] min-h-0">
+<div class="flex items-start gap-2 py-1 border-b border-white/5">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0 shadow-[0_0_6px_#FB7185]"></span>
+<div class="leading-snug">
+<span class="font-mono text-slate-400 mr-1.5">10:42</span>
+<span class="text-slate-200">kvm.link.degraded — KVM-005 packet loss 8%</span>
+</div>
+</div>
+<div class="flex items-start gap-2 py-1 border-b border-white/5">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0 shadow-[0_0_6px_#FBBF24]"></span>
+<div class="leading-snug">
+<span class="font-mono text-slate-400 mr-1.5">10:38</span>
+<span class="text-slate-200">session.waiting — SES-2415 unassigned &gt;10m</span>
+</div>
+</div>
+<div class="flex items-start gap-2 py-1 border-b border-white/5">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5 shrink-0 shadow-[0_0_6px_#34D399]"></span>
+<div class="leading-snug">
+<span class="font-mono text-slate-400 mr-1.5">10:21</span>
+<span class="text-slate-200">kvm.recovered — KVM-002 link restored</span>
+</div>
+</div>
+<div class="flex items-start gap-2 py-1 border-b border-white/5">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0 shadow-[0_0_6px_#FB7185]"></span>
+<div class="leading-snug">
+<span class="font-mono text-slate-400 mr-1.5">09:58</span>
+<span class="text-slate-200">auth.failed — 3 MFA attempts</span>
+</div>
+</div>
+<div class="flex items-start gap-2 py-1">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0 shadow-[0_0_6px_#FBBF24]"></span>
+<div class="leading-snug">
+<span class="font-mono text-slate-400 mr-1.5">09:44</span>
+<span class="text-slate-200">scanner.maintenance — CT-2 scheduled</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom: Technologists compact roster -->
+<div class="glass-panel rounded-2xl p-3.5 flex flex-col shrink-0">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 rounded-full bg-teal-400 shadow-[0_0_8px_#34D399]"></span>
+<h2 class="font-headline text-sm font-semibold text-slate-100 tracking-tight">Technologists</h2>
+</div>
+<span class="text-[10px] text-slate-400 tabular-nums">8 online</span>
+</div>
+<div class="space-y-2 text-[11px]">
+<div>
+<div class="text-[10px] uppercase tracking-wider text-primary font-semibold mb-1">In session</div>
+<div class="flex justify-between text-slate-200"><span>June Park · MRI-1</span><span class="tabular-nums text-primary">42m</span></div>
+<div class="flex justify-between text-slate-200"><span>Owen Brooks · MRI-3</span><span class="tabular-nums text-primary">18m</span></div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-wider text-teal-300 font-semibold mb-1">Available</div>
+<div class="text-slate-300">Leah Fischer, Priya Nair</div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold mb-1">On break</div>
+<div class="flex justify-between text-slate-300"><span>Tomás Herrera</span><span class="tabular-nums text-slate-400">38m</span></div>
+<div class="flex justify-between text-slate-300"><span>Sam Whitfield</span><span class="tabular-nums text-slate-400">9m</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3) BOTTOM TICKER BAR -->
+<footer class="glass-panel rounded-xl px-4 py-1.5 flex items-center justify-between text-xs shrink-0">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-teal-400/15 border border-teal-400/30 text-teal-300 text-[10px] font-semibold tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse shadow-[0_0_8px_#34D399]"></span>
+              LIVE
+            </span>
+<span class="font-mono tabular-nums text-slate-300 text-[11px]" id="ops-clock">Ops clock 10:42:17 UTC</span>
+</div>
+<div class="tabular-nums text-slate-300 text-[11px]">
+            Sessions today <span class="text-slate-100 font-semibold">18</span> · Completed <span class="text-teal-300 font-semibold">12</span> · Avg duration <span class="text-slate-100 font-semibold">34m</span> · KVM uptime <span class="text-primary font-semibold">99.2%</span>
+</div>
+</footer>
+</main>
+</div>
+</div>
+<script>
+    (function () {
+      const clockEl = document.getElementById('ops-clock');
+      let seconds = 10 * 3600 + 42 * 60 + 17;
+      setInterval(() => {
+        seconds = (seconds + 1) % 86400;
+        const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        if (clockEl) clockEl.textContent = `Ops clock ${h}:${m}:${s} UTC`;
+      }, 1000);
+    })();
+  </script>
+</body></html>
